@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""Construit Data/comps.json à partir d'un fichier source en anglais (scripts/meta-<patch>.json).
+
+- Noms anglais des champions / objets / traits -> identifiants Data Dragon (en_US), noms de compo traduits (fr_FR).
+- Ajoute un placement indicatif (tanks devant, carry dans un coin) et des repères de niveau selon le style.
+
+Usage : python3 scripts/build-comps.py scripts/meta-19.1.json Data/comps.json
+"""
+import json
+import sys
+import urllib.request
+
+DD = "https://ddragon.leagueoflegends.com/cdn/{v}/data/{l}/{k}.json"
+
+# Champions au corps à corps (placement indicatif). À ajuster si besoin.
+MELEE = {
+    "Olaf", "Taric", "Yorick", "Zac", "Pyke", "Nasus", "Galio", "K'Sante", "Thresh", "Vladimir",
+    "Jax", "Leona", "Vi", "Lillia", "Kayn", "Camille", "Amumu", "Briar", "Viego", "Yasuo", "Yone",
+    "Kobuko", "Garen", "Gragas", "Ekko", "Evelynn", "Akali KDA", "Annie", "Kennen", "Nidalee",
+    "Sett", "Wukong", "Illaoi", "Braum", "Rell", "Mordekaiser", "Renekton", "Shyvana", "Dr. Mundo",
+    "Lee Sin", "Qiyana", "Katarina", "Gwen", "Alistar", "Rakan", "Locke", "Swain", "Nunu & Willump",
+}
+TANK_ITEMS = {"Gargoyle Stoneplate", "Sunfire Cape", "Warmog's Armor", "Spirit Visage", "Crownguard"}
+
+STYLES = {
+    "Fast 8": ("Niveau 8 rapide", ["Niv. 4 au 2-1", "Niv. 5 au 2-5", "Niv. 6 au 3-2", "Niv. 7 au 3-5",
+                                   "Niv. 8 au 4-1 ou 4-2, puis roll pour les 4 PO"]),
+    "Slow Roll (5)": ("Reroll niveau 5", ["Niv. 5 au 2-5", "Roll au-dessus de 50 PO jusqu'aux 3★ de tes 1 PO",
+                                          "Puis niv. 6, 7 et 8 en gardant 50 PO"]),
+    "Slow Roll (6)": ("Reroll niveau 6", ["Niv. 5 au 2-5", "Niv. 6 au 3-1",
+                                          "Roll au-dessus de 50 PO jusqu'aux 3★ de tes 2 PO", "Puis niv. 7-8"]),
+    "Slow Roll (7)": ("Reroll niveau 7", ["Niv. 6 au 3-2", "Niv. 7 au 4-1",
+                                          "Roll au-dessus de 50 PO jusqu'aux 3★ de tes 3 PO", "Puis niv. 8"]),
+}
+
+
+def fetch(v, l, k):
+    with urllib.request.urlopen(DD.format(v=v, l=l, k=k)) as r:
+        return json.load(r)["data"]
+
+
+def by_name(data, setnum=None):
+    out = {}
+    for k, v in data.items():
+        if setnum and str(setnum) not in k:
+            continue
+        out.setdefault(v["name"], k)
+    return out
+
+
+def place(champs, items, carry):
+    """Placement indicatif sur 4 rangs x 7 colonnes."""
+    front = [c for c in champs if c in MELEE or set(items.get(c, [])) & TANK_ITEMS]
+    back = [c for c in champs if c not in front]
+    if carry in back:  # carry dans le coin arrière gauche
+        back.remove(carry)
+        back.insert(0, carry)
+    pos = {}
+    front_cols = [4, 3, 5, 2, 6, 1, 7]
+    for i, c in enumerate(front):
+        row = 1 if i < 5 else 2
+        pos[c] = (row, front_cols[i % 7])
+    back_cols = [1, 2, 7, 3, 6, 4, 5]
+    for i, c in enumerate(back):
+        pos[c] = (4 if i < 7 else 3, back_cols[i % 7])
+    return pos
+
+
+def main(src, dst):
+    meta = json.load(open(src))
+    v = meta["ddragonVersion"]
+    s = meta["set"]
+    ch_en = fetch(v, "en_US", "tft-champion")
+    it_en = by_name(fetch(v, "en_US", "tft-item"))
+    tr_en = fetch(v, "en_US", "tft-trait")
+    tr_fr = fetch(v, "fr_FR", "tft-trait")
+    champ_ids = by_name(ch_en, s)
+    champ_ids["Akali KDA"] = next(k for k in ch_en if "AkaliKDA" in k)
+    trait_fr = {}
+    for k, t in tr_en.items():
+        if str(s) in k and "Unique" not in k and k in tr_fr:
+            trait_fr.setdefault(t["name"], tr_fr[k]["name"])
+
+    comps = []
+    for i, c in enumerate(meta["comps"]):
+        names = [trait_fr[t] for t in c["traits"]]
+        name = " · ".join(names)
+        if c.get("namePrefix"):
+            name = f"{c['namePrefix']} {name}"
+        items = c["items"]
+        carry = next(iter(items))
+        pos = place(c["champions"], items, carry)
+        units = []
+        for champ in c["champions"]:
+            r, col = pos[champ]
+            units.append({
+                "champion": champ_ids[champ],
+                "items": [it_en[x] for x in items.get(champ, [])],
+                "carry": champ == carry,
+                "row": r, "col": col,
+            })
+        label, levels = STYLES[c["style"]]
+        comps.append({
+            "id": f"c{i+1}", "name": name, "tier": c["tier"], "style": label, "levels": levels,
+            "units": units, "augments": c.get("augments", []),
+            "note": c.get("note", "Placement indicatif : tanks devant, carry dans un coin."),
+        })
+
+    out = {k: meta[k] for k in ("set", "patch", "updated", "ddragonVersion")}
+    out["source"] = meta.get("source", "")
+    out["comps"] = comps
+    with open(dst, "w") as f:
+        json.dump(out, f, ensure_ascii=False, indent=2)
+    print(f"{len(comps)} compos écrites dans {dst}")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2])
