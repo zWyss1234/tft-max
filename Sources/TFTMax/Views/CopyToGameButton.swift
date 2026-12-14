@@ -10,7 +10,7 @@ struct CopyToGameButton: View {
     @State private var copied = false
 
     var body: some View {
-        let code = store.file.flatMap { TeamCode.make(units: comp.units, codes: $0.teamPlannerCodes, set: $0.set) }
+        let code = store.file.flatMap { TeamCode.make(units: comp.units, codes: store.plannerCodes, set: $0.set) }
         VStack(alignment: .leading, spacing: 6) {
             Button {
                 guard let code else { return }
@@ -45,7 +45,7 @@ struct CopyToGameButton: View {
                   : "Copie le code du planificateur d'équipe de TFT")
 
             Text(code == nil
-                 ? "Bientôt : Riot n'a pas encore publié les codes du Set \(store.file?.set ?? 0). Le bouton s'activera seul."
+                 ? "Bientôt : Riot n'a pas encore publié les codes du Set \(store.file?.set ?? 0). Le bouton s'activera seul dès leur sortie."
                  : copied
                  ? "Dans TFT : ouvre le planificateur d'équipe, puis colle le code (⌘V). Les champions seront surlignés dans ton shop."
                  : "Colle-le dans le planificateur d'équipe de TFT pour surligner ces champions dans ton shop.")

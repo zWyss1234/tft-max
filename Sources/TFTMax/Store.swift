@@ -27,6 +27,20 @@ final class Store {
     }
     var pinned: Comp? { file?.comps.first { $0.id == pinnedID } }
 
+    /// Codes du planificateur : ceux de comps.json, sinon ceux publiés depuis sur CommunityDragon.
+    var fetchedPlannerCodes: [String: Int]?
+    var plannerCodes: [String: Int]? { file?.teamPlannerCodes ?? fetchedPlannerCodes }
+
+    func fetchPlannerCodesIfNeeded() async {
+        guard let f = file, f.teamPlannerCodes == nil, fetchedPlannerCodes == nil else { return }
+        let url = URL(string: "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/tftchampions-teamplanner.json")!
+        struct Entry: Decodable { let character_id: String; let team_planner_code: Int }
+        guard let (d, _) = try? await URLSession.shared.data(from: url),
+              let all = try? JSONDecoder().decode([String: [Entry]].self, from: d),
+              let list = all["TFTSet\(f.set)"] else { return }
+        fetchedPlannerCodes = Dictionary(list.map { ($0.character_id, $0.team_planner_code) }, uniquingKeysWith: { a, _ in a })
+    }
+
     @ObservationIgnored var onCompactChange: ((Bool) -> Void)?
     @ObservationIgnored var onHide: (() -> Void)?
 
@@ -61,6 +75,7 @@ final class Store {
         let champs = await cache.json("tft-champion", version: v)
         let items = await cache.json("tft-item", version: v)
         catalog = Catalog(championsJSON: champs, itemsJSON: items)
+        await fetchPlannerCodesIfNeeded()
         if catalog.isEmpty { info = "Hors ligne : noms de secours, sans icônes." }
     }
 
