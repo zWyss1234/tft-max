@@ -50,6 +50,7 @@ final class FloatingPanel: NSPanel, NSWindowDelegate {
     func show() {
         orderFrontRegardless()
         makeKey()
+        NotificationCenter.default.post(name: .tftMaxPanelShown, object: nil)
     }
 
     // Fermer = cacher ; l'appli reste dans la barre de menus.

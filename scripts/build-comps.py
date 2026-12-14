@@ -25,12 +25,12 @@ TANK_ITEMS = {"Gargoyle Stoneplate", "Sunfire Cape", "Warmog's Armor", "Spirit V
 STYLES = {
     "Fast 8": ("Niveau 8 rapide", ["Niv. 4 au 2-1", "Niv. 5 au 2-5", "Niv. 6 au 3-2", "Niv. 7 au 3-5",
                                    "Niv. 8 au 4-1 ou 4-2, puis roll pour les 4 PO"]),
-    "Slow Roll (5)": ("Reroll niveau 5", ["Niv. 5 au 2-5", "Roll au-dessus de 50 PO jusqu'aux 3★ de tes 1 PO",
+    "Slow Roll (5)": ("Reroll niveau 5", ["Niv. 5 au 2-5", "Roll au-dessus de 50 PO jusqu'aux 3 étoiles de tes 1 PO",
                                           "Puis niv. 6, 7 et 8 en gardant 50 PO"]),
     "Slow Roll (6)": ("Reroll niveau 6", ["Niv. 5 au 2-5", "Niv. 6 au 3-1",
-                                          "Roll au-dessus de 50 PO jusqu'aux 3★ de tes 2 PO", "Puis niv. 7-8"]),
+                                          "Roll au-dessus de 50 PO jusqu'aux 3 étoiles de tes 2 PO", "Puis niv. 7-8"]),
     "Slow Roll (7)": ("Reroll niveau 7", ["Niv. 6 au 3-2", "Niv. 7 au 4-1",
-                                          "Roll au-dessus de 50 PO jusqu'aux 3★ de tes 3 PO", "Puis niv. 8"]),
+                                          "Roll au-dessus de 50 PO jusqu'aux 3 étoiles de tes 3 PO", "Puis niv. 8"]),
 }
 
 

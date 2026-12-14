@@ -18,6 +18,11 @@ import SwiftUI
 
     /// Vérification : enregistre le panneau en PNG puis quitte (TFTMAX_SNAPSHOT=chemin.png).
     func snapshot(to path: String) {
+        if let h = ProcessInfo.processInfo.environment["TFTMAX_HEIGHT"].flatMap(Double.init) {
+            var f = panel.frame
+            f.size = NSSize(width: 380, height: h)
+            panel.setFrame(f, display: true)
+        }
         DispatchQueue.main.asyncAfter(deadline: .now() + 6) { [self] in
             let v = panel.contentView!
             if let rep = v.bitmapImageRepForCachingDisplay(in: v.bounds) {

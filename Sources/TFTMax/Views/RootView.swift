@@ -9,58 +9,73 @@ struct RootView: View {
     var body: some View {
         VStack(spacing: 0) {
             header
-            Picker("", selection: $tab) {
+            Picker("Onglet", selection: $tab) {
                 Text("Compos").tag(0)
                 Text("Bases").tag(1)
             }
             .pickerStyle(.segmented)
             .labelsHidden()
-            .padding(.horizontal, 12)
-            .padding(.bottom, 8)
+            .padding(.horizontal, Theme.Space.m)
+            .padding(.bottom, Theme.Space.s)
 
-            if tab == 0 {
-                NavigationStack(path: $path) {
-                    CompListView()
-                        .navigationDestination(for: Comp.self) { CompDetailView(comp: $0) }
+            if let e = store.error { banner(e, symbol: "exclamationmark.triangle.fill", color: .orange) }
+            if let i = store.info { banner(i, symbol: "info.circle", color: Theme.secondaryText) }
+
+            Group {
+                if tab == 0 {
+                    NavigationStack(path: $path) {
+                        CompListView()
+                            .navigationDestination(for: Comp.self) { CompDetailView(comp: $0) }
+                    }
+                } else {
+                    BasicsView()
                 }
-            } else {
-                BasicsView()
             }
+            .frame(maxHeight: .infinity)
         }
+        .background(Theme.veil)
         .frame(minWidth: 320, minHeight: 360)
+        .preferredColorScheme(.dark)
         .task(id: store.file?.comps.count) {
             let env = ProcessInfo.processInfo.environment
-            if let q = env["TFTMAX_TAB"], q == "bases" { tab = 1 }
+            if env["TFTMAX_TAB"] == "bases" { tab = 1 }
             if let id = env["TFTMAX_OPEN"], let c = store.file?.comps.first(where: { $0.id == id }) { path = [c] }
         }
-        .preferredColorScheme(.dark)
     }
 
+    /// En-tête dans la barre de titre, à droite des boutons de la fenêtre.
     var header: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            HStack {
-                Text("TFT Max").font(.headline)
-                Spacer()
-                if let f = store.file {
-                    Text("Set \(f.set) · patch \(f.patch)")
-                        .font(.caption).foregroundStyle(.secondary)
-                }
-            }
+        HStack(spacing: Theme.Space.s) {
+            Text("TFT Max")
+                .font(.system(size: 13, weight: .bold))
+            Spacer(minLength: Theme.Space.s)
             if let f = store.file {
-                Text("Compos mises à jour le \(Self.frenchDate(f.updated))")
-                    .font(.caption2).foregroundStyle(.secondary)
-            }
-            if let e = store.error {
-                Label(e, systemImage: "exclamationmark.triangle.fill")
-                    .font(.caption).foregroundStyle(.orange)
-            }
-            if let i = store.info {
-                Text(i).font(.caption2).foregroundStyle(.secondary)
+                Text("Set \(f.set) · \(f.patch)")
+                    .font(.system(size: 11, weight: .semibold).monospacedDigit())
+                    .foregroundStyle(Theme.secondaryText)
+                    .padding(.horizontal, 7).padding(.vertical, 2)
+                    .background(Theme.surface, in: Capsule())
+                    .help("Compos mises à jour le \(Self.frenchDate(f.updated))")
             }
         }
-        .padding(.horizontal, 12)
-        .padding(.top, 28) // sous la barre de titre transparente
-        .padding(.bottom, 8)
+        .padding(.leading, 76) // laisse la place aux boutons rouge / jaune / vert
+        .padding(.trailing, Theme.Space.m)
+        .frame(height: 28)
+        .padding(.top, 2)
+        .padding(.bottom, Theme.Space.s)
+    }
+
+    func banner(_ text: String, symbol: String, color: Color) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 6) {
+            Image(systemName: symbol).foregroundStyle(color)
+            Text(text).foregroundStyle(.white.opacity(0.85)).fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
+        }
+        .font(.system(size: 11))
+        .padding(Theme.Space.s)
+        .background(color.opacity(0.12), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+        .padding(.horizontal, Theme.Space.m)
+        .padding(.bottom, Theme.Space.s)
     }
 
     static func frenchDate(_ iso: String) -> String {

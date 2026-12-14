@@ -2,43 +2,49 @@ import SwiftUI
 import TFTMaxCore
 
 /// Plateau TFT 4 rangs × 7 hexagones. Rang 1 = devant (en haut, côté adversaire).
+/// Les rangs pairs sont décalés d'un demi-hexagone, comme dans le jeu.
 struct BoardView: View {
     let units: [TFTMaxCore.Unit]
+    private let gap: CGFloat = 3
 
     var body: some View {
         GeometryReader { geo in
-            let cell = min(geo.size.width / 7.5, 44)
-            VStack(alignment: .leading, spacing: -cell * 0.12) {
+            // 7,5 hexagones (décalage des rangs pairs) + 6,5 espaces doivent tenir dans la largeur.
+            let w = min((geo.size.width - gap * 6.5) / 7.5, 46)
+            let used = w * 7.5 + gap * 6.5
+            let h = w * 1.1547 // hexagone régulier, pointe en haut
+            VStack(alignment: .leading, spacing: -h * 0.25 + gap) {
                 ForEach(1...4, id: \.self) { row in
-                    HStack(spacing: 2) {
-                        ForEach(1...7, id: \.self) { col in
-                            hex(row: row, col: col, size: cell)
-                        }
+                    HStack(spacing: gap) {
+                        ForEach(1...7, id: \.self) { col in hex(row: row, col: col, w: w, h: h) }
                     }
-                    .offset(x: row.isMultiple(of: 2) ? cell / 2 : 0)
+                    .offset(x: row.isMultiple(of: 2) ? (w + gap) / 2 : 0)
                 }
             }
+            .padding(.leading, max(0, (geo.size.width - used) / 2))
+            .frame(width: geo.size.width, alignment: .leading)
         }
-        .frame(height: 190)
-        .overlay(alignment: .topTrailing) {
-            Text("devant ↑").font(.system(size: 9)).foregroundStyle(.secondary)
-        }
+        .frame(height: boardHeight)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Plateau de placement")
     }
 
-    func hex(row: Int, col: Int, size: CGFloat) -> some View {
+    // Hauteur pour la largeur max d'un panneau de 380 pt ; le GeometryReader réduit au besoin.
+    private var boardHeight: CGFloat {
+        let h = 46 * 1.1547
+        return h * 4 - (h * 0.25 - gap) * 3
+    }
+
+    func hex(row: Int, col: Int, w: CGFloat, h: CGFloat) -> some View {
         let unit = units.first { $0.row == row && $0.col == col }
         return ZStack {
-            Hexagon().fill(Color.white.opacity(0.07))
-            Hexagon().stroke(Color.white.opacity(0.15), lineWidth: 1)
+            Hexagon().fill(row <= 2 ? Color.white.opacity(0.06) : Color.white.opacity(0.04))
+            Hexagon().stroke(Color.white.opacity(unit == nil ? 0.10 : 0.0), lineWidth: 1)
             if let unit {
-                ChampionIcon(id: unit.champion, size: size * 0.72)
-                    .clipShape(Circle())
-                    .overlay(alignment: .bottom) {
-                        if unit.carry { Image(systemName: "star.fill").font(.system(size: 8)).foregroundStyle(.yellow) }
-                    }
+                ChampionIcon(id: unit.champion, size: w * 0.84, carry: unit.carry, round: true)
             }
         }
-        .frame(width: size, height: size * 1.06)
+        .frame(width: w, height: h)
     }
 }
 
