@@ -1,0 +1,35 @@
+TFT Max — mémo de compos méta pour Teamfight Tactics
+=====================================================
+
+INSTALLATION (une seule fois)
+1. Décompresse « TFT Max.zip » (double-clic).
+2. Glisse « TFT Max » dans ton dossier Applications.
+3. Double-clique dessus. macOS va le bloquer (« Apple n'a pas pu vérifier… ») :
+   c'est normal, l'appli est faite maison et n'est pas passée par Apple.
+   Clique « Terminé », puis va dans :
+   Réglages Système → Confidentialité et sécurité → descends tout en bas
+   → « Ouvrir quand même » à côté de TFT Max → confirme avec ton mot de passe.
+4. Relance l'appli. Les fois suivantes, elle s'ouvre normalement.
+
+Au premier lancement, garde Internet : l'appli télécharge les images des
+champions et des objets chez Riot (Data Dragon), puis elle marche hors ligne.
+
+OÙ EST L'APPLI ?
+Pas d'icône dans le Dock : elle vit dans la barre des menus, en haut à droite
+(petite grille). Le panneau flotte au-dessus de TFT, même en plein écran.
+
+RACCOURCIS
+⌃⌥T (Control + Option + T) : afficher / cacher le panneau
+⌃⌥M (Control + Option + M) : mode mini (une barre fine avec ta compo) / grand
+Échap : revenir à la liste des compos
+⇧⌘C : copier la compo ouverte pour TFT
+
+COPIER UNE COMPO DANS LE JEU
+Clique l'icône « copier » d'une compo (ou « Copier pour TFT » dans sa fiche),
+puis dans TFT ouvre le planificateur d'équipe et colle (⌘V) :
+les champions de la compo sont surlignés dans ton shop.
+
+À SAVOIR
+- Compos du patch 19.1 (Set 19). Pour les mises à jour, demande la nouvelle version.
+- Infos fixes uniquement (aucune lecture de ta partie) : conforme aux règles Riot.
+- TFT Max n'est ni approuvé ni soutenu par Riot Games.

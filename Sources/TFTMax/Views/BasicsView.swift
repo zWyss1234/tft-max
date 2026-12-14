@@ -21,7 +21,7 @@ struct BasicsView: View {
                     "Fais un objet tank tôt : il sert à toutes les compos.",
                     "Ne verrouille pas ton carry sur un seul objet : prends la compo qui va avec tes composants.",
                 ])
-                Text("Repères classiques, qui peuvent bouger d'un set à l'autre. Aucun conseil calculé sur ta partie (règles Riot).")
+                Text("Repères classiques, qui peuvent bouger d'un set à l'autre. Aucun conseil calculé sur ta partie (règles Riot).\n\nTFT Max n'est ni approuvé ni soutenu par Riot Games et ne reflète pas l'avis de Riot Games ni de quiconque ayant participé à la production ou à la gestion de leurs propriétés. Riot Games et Teamfight Tactics sont des marques de Riot Games, Inc.")
                     .font(.system(size: 10))
                     .foregroundStyle(Theme.tertiaryText)
                     .fixedSize(horizontal: false, vertical: true)

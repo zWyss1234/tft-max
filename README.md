@@ -26,3 +26,9 @@ On peut aussi éditer `Data/comps.json` directement (identifiants Data Dragon).
 - Capture de vérification : `TFTMAX_OPEN=c1 TFTMAX_SNAPSHOT=/tmp/x.png .build/release/TFTMax`
 
 Sources : Data Dragon (noms FR, icônes), tier lists publiques lues à la main (voir `source` dans `Data/comps.json`).
+
+## Partager avec un ami (Mac à puce Apple, macOS 14+)
+```
+./scripts/package.sh
+```
+Donne `dist/TFT Max.zip` (appli + `Lis-moi.txt` : installation, premier lancement, raccourcis).

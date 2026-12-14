@@ -59,6 +59,10 @@ import Carbon.HIToolbox
         add("Mettre à jour les données Riot", #selector(refreshRiot))
         add("Ouvrir comps.json", #selector(openComps))
         menu.addItem(.separator())
+        let legal = NSMenuItem(title: "Non approuvé ni soutenu par Riot Games", action: nil, keyEquivalent: "")
+        legal.isEnabled = false
+        menu.addItem(legal)
+        menu.addItem(.separator())
         add("Quitter TFT Max", #selector(quit), "q")
         statusItem.menu = menu
     }
