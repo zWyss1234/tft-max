@@ -1,0 +1,58 @@
+import AppKit
+import SwiftUI
+
+@MainActor final class AppDelegate: NSObject, NSApplicationDelegate {
+    let store = Store()
+    var panel: FloatingPanel!
+    var statusItem: NSStatusItem!
+    var hotKey: HotKey?
+
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        panel = FloatingPanel(content: RootView().environment(store))
+        setUpMenu()
+        hotKey = HotKey { [weak self] in self?.togglePanel() } // ⌃⌥T
+        store.reload()
+        panel.show()
+        if let out = ProcessInfo.processInfo.environment["TFTMAX_SNAPSHOT"] { snapshot(to: out) }
+    }
+
+    /// Vérification : enregistre le panneau en PNG puis quitte (TFTMAX_SNAPSHOT=chemin.png).
+    func snapshot(to path: String) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 6) { [self] in
+            let v = panel.contentView!
+            if let rep = v.bitmapImageRepForCachingDisplay(in: v.bounds) {
+                v.cacheDisplay(in: v.bounds, to: rep)
+                try? rep.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: path))
+            }
+            NSApp.terminate(nil)
+        }
+    }
+
+    func setUpMenu() {
+        statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
+        if let b = statusItem.button {
+            b.image = NSImage(systemSymbolName: "square.grid.3x3.fill", accessibilityDescription: "TFT Max")
+            b.toolTip = "TFT Max"
+        }
+        let menu = NSMenu()
+        func add(_ title: String, _ sel: Selector, _ key: String = "") {
+            let i = NSMenuItem(title: title, action: sel, keyEquivalent: key)
+            i.target = self
+            menu.addItem(i)
+        }
+        add("Afficher / cacher (⌃⌥T)", #selector(togglePanel))
+        menu.addItem(.separator())
+        add("Recharger les compos", #selector(reload), "r")
+        add("Mettre à jour les données Riot", #selector(refreshRiot))
+        add("Ouvrir comps.json", #selector(openComps))
+        menu.addItem(.separator())
+        add("Quitter TFT Max", #selector(quit), "q")
+        statusItem.menu = menu
+    }
+
+    @objc func togglePanel() { panel.isVisible ? panel.orderOut(nil) : panel.show() }
+    @objc func reload() { store.reload() }
+    @objc func refreshRiot() { Task { await store.refreshRiot() } }
+    @objc func openComps() { NSWorkspace.shared.open(store.compsURL) }
+    @objc func quit() { NSApp.terminate(nil) }
+}

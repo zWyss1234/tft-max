@@ -6,7 +6,11 @@ let package = Package(
     platforms: [.macOS(.v14)],
     targets: [
         .target(name: "TFTMaxCore"),
-        .executableTarget(name: "TFTMax", dependencies: ["TFTMaxCore"]),
+        .executableTarget(
+            name: "TFTMax",
+            dependencies: ["TFTMaxCore"],
+            swiftSettings: [.swiftLanguageMode(.v5)]
+        ),
         .testTarget(name: "TFTMaxCoreTests", dependencies: ["TFTMaxCore"]),
     ]
 )

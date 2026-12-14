@@ -1,0 +1,86 @@
+import AppKit
+import Observation
+import TFTMaxCore
+
+@MainActor @Observable
+final class Store {
+    var file: CompsFile?
+    var catalog = Catalog(championsJSON: nil, itemsJSON: nil)
+    var error: String?
+    var warnings: [String] = []
+    var info: String?
+    var images: [URL: NSImage] = [:]
+    @ObservationIgnored private var pending: Set<URL> = []
+
+    let cache = DDragonCache(root: DDragonCache.defaultRoot)
+
+    /// `comps.json` du dépôt par défaut (modifiable à la main), sinon la copie dans l'app.
+    var compsURL: URL {
+        if let p = UserDefaults.standard.string(forKey: "compsPath") {
+            return URL(fileURLWithPath: (p as NSString).expandingTildeInPath)
+        }
+        let repo = FileManager.default.homeDirectoryForCurrentUser
+            .appendingPathComponent("Claude/Projects/tft-max/Data/comps.json")
+        if FileManager.default.fileExists(atPath: repo.path) { return repo }
+        return Bundle.main.url(forResource: "comps", withExtension: "json") ?? repo
+    }
+
+    var version: String { file?.ddragonVersion ?? "16.24.1" }
+
+    func reload() {
+        do {
+            let f = try CompsLoader.load(from: compsURL)
+            file = f
+            warnings = CompsLoader.validate(f)
+            error = nil
+        } catch {
+            // On garde la dernière version valide affichée.
+            self.error = "comps.json illisible : \(Self.describe(error))"
+        }
+        Task { await loadCatalog() }
+    }
+
+    func loadCatalog() async {
+        let v = version
+        let champs = await cache.json("tft-champion", version: v)
+        let items = await cache.json("tft-item", version: v)
+        catalog = Catalog(championsJSON: champs, itemsJSON: items)
+        if catalog.isEmpty { info = "Hors ligne : noms de secours, sans icônes." }
+    }
+
+    func refreshRiot() async {
+        do {
+            try await cache.refresh(version: version)
+            await loadCatalog()
+            var msg = "Données Riot \(version) à jour."
+            if let latest = await cache.latestVersion(), latest != version {
+                msg += " Riot a publié \(latest) : mets à jour « ddragonVersion » dans comps.json au prochain set/patch."
+            }
+            info = msg
+        } catch {
+            info = "Impossible de joindre Data Dragon (pas de réseau ?)."
+        }
+    }
+
+    func image(_ url: URL?) -> NSImage? {
+        guard let url else { return nil }
+        if let i = images[url] { return i }
+        guard !pending.contains(url) else { return nil }
+        pending.insert(url)
+        Task {
+            if let d = await cache.image(at: url), let img = NSImage(data: d) { images[url] = img }
+        }
+        return nil
+    }
+
+    static func describe(_ e: Error) -> String {
+        if case let DecodingError.dataCorrupted(c) = e { return c.debugDescription }
+        if case let DecodingError.keyNotFound(k, c) = e {
+            return "champ « \(k.stringValue) » manquant (\(c.codingPath.map(\.stringValue).joined(separator: ".")))"
+        }
+        if case let DecodingError.typeMismatch(_, c) = e {
+            return "mauvais type à « \(c.codingPath.map(\.stringValue).joined(separator: ".")) »"
+        }
+        return e.localizedDescription
+    }
+}

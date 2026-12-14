@@ -1,0 +1,24 @@
+# TFT Max
+
+Compagnon Mac pour Teamfight Tactics : un panneau flottant au-dessus du jeu, avec les compos méta du patch, l'itémisation de chaque champion, le placement et le plan de jeu.
+
+**Conforme aux règles Riot** : guide fixe préparé avant la partie, aucune lecture du jeu, aucune saisie de l'état de partie, rien sur les adversaires. Détails : note Obsidian `Projets/TFT Max/TFT Max – Conformité Riot`.
+
+## Utiliser
+- Lancer `~/Applications/TFT Max.app` (icône grille dans la barre de menus, pas d'icône dans le Dock).
+- **⌃⌥T** : afficher / cacher le panneau. Échap : revenir à la liste.
+- Menu de la barre : recharger les compos, mettre à jour les données Riot, ouvrir `comps.json`, quitter.
+
+## Mettre à jour les compos (chaque patch)
+1. Modifier `scripts/meta-<patch>.json` (noms anglais des tier lists).
+2. `python3 scripts/build-comps.py scripts/meta-<patch>.json Data/comps.json`
+3. Dans TFT Max : « Recharger les compos ».
+
+On peut aussi éditer `Data/comps.json` directement (identifiants Data Dragon).
+
+## Développer
+- Tests : `swift test`
+- Construire et installer : `scripts/build-app.sh`
+- Capture de vérification : `TFTMAX_OPEN=c1 TFTMAX_SNAPSHOT=/tmp/x.png .build/release/TFTMax`
+
+Sources : Data Dragon (noms FR, icônes), tier lists publiques lues à la main (voir `source` dans `Data/comps.json`).
