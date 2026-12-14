@@ -7,6 +7,7 @@
 Usage : python3 scripts/build-comps.py scripts/meta-19.1.json Data/comps.json
 """
 import json
+import os
 import sys
 import urllib.request
 
@@ -32,6 +33,44 @@ STYLES = {
     "Slow Roll (7)": ("Reroll niveau 7", ["Niv. 6 au 3-2", "Niv. 7 au 4-1",
                                           "Roll au-dessus de 50 PO jusqu'aux 3 étoiles de tes 3 PO", "Puis niv. 8"]),
 }
+
+
+TP_PATH = "plugins/rcp-be-lol-game-data/global/default/v1/tftchampions-teamplanner.json"
+TP_URLS = [f"https://raw.communitydragon.org/{b}/{TP_PATH}" for b in ("latest", "pbe")]
+CLIENT_WADS = [
+    "/Applications/League of Legends.app/Contents/LoL/Plugins/rcp-be-lol-game-data/default-assets.wad",
+    "/Applications/League of Legends.app/Contents/LoL/Plugins/rcp-be-lol-game-data/default-assets2.wad",
+]
+
+
+def team_planner_codes(setnum):
+    """Codes du planificateur d'équipe {id champion: code}. CommunityDragon, sinon les fichiers du client installé
+    (lecture seule). Vide tant que Riot ne les a pas publiés pour ce set."""
+    key = f"TFTSet{setnum}"
+    sources = []
+    for url in TP_URLS:
+        try:
+            with urllib.request.urlopen(url) as r:
+                sources.append((url, json.load(r)))
+        except Exception:
+            pass
+    try:
+        sys.path.insert(0, os.path.dirname(__file__))
+        import wad
+        for w in CLIENT_WADS:
+            if os.path.exists(w):
+                raw = wad.find(w, TP_PATH)
+                if raw:
+                    sources.append((w, json.loads(raw)))
+                    break
+    except Exception as e:
+        print(f"(client non lu : {e})")
+    for where, data in sources:
+        if key in data:
+            print(f"Codes du planificateur trouvés : {where}")
+            return {c["character_id"]: c["team_planner_code"] for c in data[key]}
+    print(f"Pas encore de codes du planificateur pour {key} : bouton « Copier pour TFT » désactivé.")
+    return {}
 
 
 def fetch(v, l, k):
@@ -109,6 +148,13 @@ def main(src, dst):
     out = {k: meta[k] for k in ("set", "patch", "updated", "ddragonVersion")}
     out["source"] = meta.get("source", "")
     out["comps"] = comps
+    codes = team_planner_codes(s)
+    used = {u["champion"] for c in comps for u in c["units"]}
+    if codes:
+        missing = sorted(used - set(codes))
+        if missing:
+            print("Sans code :", ", ".join(missing))
+        out["teamPlannerCodes"] = {k: codes[k] for k in sorted(used) if k in codes}
     with open(dst, "w") as f:
         json.dump(out, f, ensure_ascii=False, indent=2)
     print(f"{len(comps)} compos écrites dans {dst}")

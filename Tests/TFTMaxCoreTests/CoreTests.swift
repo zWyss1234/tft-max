@@ -98,3 +98,20 @@ func tmpFile(_ s: String) throws -> URL {
         #expect(filterComps(try comps(), query: "zzz", catalog: cat).isEmpty)
     }
 }
+
+@Suite struct TeamCodeTests {
+    @Test func matchesKnownSet16Example() {
+        // Exemple réel (github.com/ttkienn/TFT-Team-Planner-Code) : 9 champions + 1 case vide.
+        let codes = [856, 26, 52, 861, 859, 818, 37, 822, 817]
+        #expect(TeamCode.encode(codes, set: 16) == "0235801a03435d35b332025336331000TFTSet16")
+    }
+
+    @Test func buildsFromUnitsOrNilWhenUnknown() {
+        let units = [Unit(champion: "A", items: [], carry: true, row: 4, col: 1),
+                     Unit(champion: "B", items: [], carry: false, row: 1, col: 4)]
+        #expect(TeamCode.make(units: units, codes: ["A": 1001, "B": 1085], set: 19)
+                == "023e943d" + String(repeating: "000", count: 8) + "TFTSet19")
+        #expect(TeamCode.make(units: units, codes: ["A": 1001], set: 19) == nil)
+        #expect(TeamCode.make(units: units, codes: nil, set: 19) == nil)
+    }
+}

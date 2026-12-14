@@ -29,6 +29,8 @@ struct CompDetailView: View {
                             StyleTag(text: comp.style)
                         }
                     }
+
+                    CopyToGameButton(comp: comp)
                 }
 
                 VStack(alignment: .leading, spacing: Theme.Space.s) {

@@ -65,4 +65,6 @@ public struct CompsFile: Codable, Sendable {
     public var updated: String
     public var ddragonVersion: String
     public var comps: [Comp]
+    /// Codes du planificateur d'équipe par identifiant de champion (absents tant que Riot ne les publie pas).
+    public var teamPlannerCodes: [String: Int]?
 }
