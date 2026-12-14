@@ -1,57 +1,53 @@
-import AppKit
 import SwiftUI
 import TFTMaxCore
 
-/// Copie le code du planificateur d'équipe : collé dans TFT, les champions de la compo
-/// sont surlignés dans le shop (fonction officielle du jeu).
+/// Bouton « Copier pour TFT » : code du planificateur d'équipe, à coller dans le jeu
+/// pour surligner les champions dans le shop.
 struct CopyToGameButton: View {
     @Environment(Store.self) var store
     let comp: Comp
-    @State private var copied = false
+    @State private var hover = false
 
     var body: some View {
-        let code = store.file.flatMap { TeamCode.make(units: comp.units, codes: store.plannerCodes, set: $0.set) }
-        VStack(alignment: .leading, spacing: 6) {
-            Button {
-                guard let code else { return }
-                NSPasteboard.general.clearContents()
-                NSPasteboard.general.setString(code, forType: .string)
-                withAnimation(.easeOut(duration: 0.15)) { copied = true }
-                Task {
-                    try? await Task.sleep(for: .seconds(4))
-                    withAnimation(.easeOut(duration: 0.2)) { copied = false }
-                }
-            } label: {
-                HStack(spacing: 6) {
-                    Image(systemName: copied ? "checkmark" : "doc.on.doc")
-                        .font(.system(size: 11, weight: .bold))
-                    Text(copied ? "Code copié" : "Copier pour TFT")
-                        .font(.system(size: 12, weight: .semibold))
-                }
-                .foregroundStyle(code == nil ? Theme.tertiaryText : .black.opacity(0.85))
-                .padding(.horizontal, Theme.Space.m)
-                .frame(height: 28)
-                .frame(maxWidth: .infinity)
-                .background(
-                    code == nil ? AnyShapeStyle(Theme.surface) : AnyShapeStyle(copied ? Color.green.opacity(0.85) : Theme.carry),
-                    in: RoundedRectangle(cornerRadius: 8, style: .continuous)
-                )
-                .contentShape(Rectangle())
+        let enabled = store.teamCode(for: comp) != nil
+        Button { store.copy(comp) } label: {
+            HStack(spacing: 5) {
+                Image(systemName: "doc.on.doc.fill").font(.system(size: 10, weight: .bold))
+                Text("Copier pour TFT").font(.system(size: 11, weight: .bold))
             }
-            .buttonStyle(.plain)
-            .disabled(code == nil)
-            .help(code == nil
-                  ? "Riot n'a pas encore publié les codes du planificateur pour ce set."
-                  : "Copie le code du planificateur d'équipe de TFT")
-
-            Text(code == nil
-                 ? "Bientôt : Riot n'a pas encore publié les codes du Set \(store.file?.set ?? 0). Le bouton s'activera seul dès leur sortie."
-                 : copied
-                 ? "Dans TFT : ouvre le planificateur d'équipe, puis colle le code (⌘V). Les champions seront surlignés dans ton shop."
-                 : "Colle-le dans le planificateur d'équipe de TFT pour surligner ces champions dans ton shop.")
-                .font(.system(size: 10))
-                .foregroundStyle(Theme.tertiaryText)
-                .fixedSize(horizontal: false, vertical: true)
+            .foregroundStyle(enabled ? .black.opacity(0.85) : Theme.tertiaryText)
+            .padding(.horizontal, 10)
+            .frame(height: 26)
+            .background(
+                enabled ? AnyShapeStyle(Theme.carry.opacity(hover ? 1 : 0.9)) : AnyShapeStyle(Theme.surface),
+                in: Capsule()
+            )
+            .contentShape(Capsule())
         }
+        .buttonStyle(.plain)
+        .disabled(!enabled)
+        .onHover { hover = $0 }
+        .keyboardShortcut("c", modifiers: [.command, .shift])
+        .help(enabled
+              ? "Copie le code du planificateur d'équipe (⇧⌘C). Colle-le dans TFT : les champions seront surlignés dans ton shop."
+              : "Codes du planificateur indisponibles pour ce set.")
+    }
+}
+
+/// Bandeau de confirmation en bas du panneau.
+struct ToastView: View {
+    let text: String
+    var body: some View {
+        HStack(spacing: 6) {
+            Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
+            Text(text).lineLimit(2)
+        }
+        .font(.system(size: 11, weight: .semibold))
+        .padding(.horizontal, Theme.Space.m)
+        .padding(.vertical, Theme.Space.s)
+        .background(.black.opacity(0.85), in: Capsule())
+        .overlay(Capsule().strokeBorder(Theme.hairline, lineWidth: 1))
+        .shadow(color: .black.opacity(0.4), radius: 10, y: 4)
+        .transition(.move(edge: .bottom).combined(with: .opacity))
     }
 }

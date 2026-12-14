@@ -37,6 +37,10 @@ struct RootView: View {
             }
             .frame(maxHeight: .infinity)
         }
+        .overlay(alignment: .bottom) {
+            if let t = store.toast { ToastView(text: t).padding(.bottom, Theme.Space.m).padding(.horizontal, Theme.Space.m) }
+        }
+        .animation(.spring(duration: 0.3, bounce: 0.15), value: store.toast)
         .background(Theme.veil)
         .frame(minWidth: 320, minHeight: 360)
         .preferredColorScheme(.dark)

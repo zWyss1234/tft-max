@@ -4,19 +4,35 @@ import TFTMaxCore
 struct CompListView: View {
     @Environment(Store.self) var store
     @State private var query = ""
+    @State private var style: StyleFilter = .all
     @FocusState private var searchFocused: Bool
 
+    enum StyleFilter: String, CaseIterable {
+        case all = "Toutes", reroll = "Reroll", fast = "Niveau 8"
+        func matches(_ comp: Comp) -> Bool {
+            switch self {
+            case .all: true
+            case .reroll: comp.style.localizedCaseInsensitiveContains("reroll")
+            case .fast: !comp.style.localizedCaseInsensitiveContains("reroll")
+            }
+        }
+    }
+
     var body: some View {
-        let comps = filterComps(store.file?.comps ?? [], query: query, catalog: store.catalog)
+        let comps = filterComps(store.file?.comps ?? [], query: query, catalog: store.catalog).filter(style.matches)
         VStack(spacing: 0) {
             searchField
                 .padding(.horizontal, Theme.Space.m)
                 .padding(.bottom, Theme.Space.s)
+            chips
+                .padding(.horizontal, Theme.Space.m)
+                .padding(.bottom, Theme.Space.xs)
 
             if store.file == nil {
                 empty("Aucune compo chargée", "Le fichier comps.json est introuvable ou illisible.", "tray")
             } else if comps.isEmpty {
-                empty("Rien pour « \(query) »", "Essaie un nom de champion, d'objet ou de trait.", "magnifyingglass")
+                empty(query.isEmpty ? "Aucune compo de ce style" : "Rien pour « \(query) »",
+                      "Essaie un nom de champion, d'objet ou de trait, ou un autre filtre.", "magnifyingglass")
             } else {
                 ScrollView {
                     LazyVStack(alignment: .leading, spacing: 2) {
@@ -27,6 +43,12 @@ struct CompListView: View {
                                 ForEach(group) { comp in
                                     NavigationLink(value: comp) { CompRow(comp: comp) }
                                         .buttonStyle(RowButtonStyle())
+                                        .overlay(alignment: .topTrailing) {
+                                            if store.teamCode(for: comp) != nil {
+                                                PanelButton(symbol: "doc.on.doc", help: "Copier pour TFT") { store.copy(comp) }
+                                                    .padding(.top, 10).padding(.trailing, 6)
+                                            }
+                                        }
                                 }
                             }
                         }
@@ -38,6 +60,27 @@ struct CompListView: View {
             }
         }
         .onReceive(NotificationCenter.default.publisher(for: .tftMaxPanelShown)) { _ in searchFocused = true }
+    }
+
+    /// Filtres rapides par style de jeu.
+    var chips: some View {
+        HStack(spacing: 6) {
+            ForEach(StyleFilter.allCases, id: \.self) { f in
+                let on = style == f
+                Button { withAnimation(.easeOut(duration: 0.15)) { style = f } } label: {
+                    Text(f.rawValue)
+                        .font(.system(size: 11, weight: .semibold))
+                        .foregroundStyle(on ? .black.opacity(0.85) : Theme.secondaryText)
+                        .padding(.horizontal, 10)
+                        .frame(height: 22)
+                        .background(on ? AnyShapeStyle(.white.opacity(0.9)) : AnyShapeStyle(Theme.surface), in: Capsule())
+                        .overlay(Capsule().strokeBorder(on ? .clear : Theme.hairline, lineWidth: 1))
+                        .contentShape(Capsule())
+                }
+                .buttonStyle(.plain)
+            }
+            Spacer()
+        }
     }
 
     var searchField: some View {
@@ -141,9 +184,7 @@ struct CompRow: View {
                     }
                     .help("Objets de \(store.catalog.championName(carry.champion))")
                 }
-                Image(systemName: "chevron.right")
-                    .font(.system(size: 10, weight: .semibold))
-                    .foregroundStyle(Theme.tertiaryText)
+                Color.clear.frame(width: 22, height: 1) // place du bouton copier
             }
             HStack(spacing: 4) {
                 ForEach(comp.units, id: \.champion) { u in

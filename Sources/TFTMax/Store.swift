@@ -31,6 +31,37 @@ final class Store {
     var fetchedPlannerCodes: [String: Int]?
     var plannerCodes: [String: Int]? { file?.teamPlannerCodes ?? fetchedPlannerCodes }
 
+    /// Code du planificateur de TFT pour une compo (`nil` si un champion n'a pas de code).
+    func teamCode(for comp: Comp) -> String? {
+        guard let f = file else { return nil }
+        return TeamCode.make(units: comp.units, codes: plannerCodes, set: f.set)
+    }
+
+    /// Message bref en bas du panneau (ex. « Code copié »).
+    var toast: String?
+    @ObservationIgnored private var toastTask: Task<Void, Never>?
+
+    func showToast(_ text: String) {
+        toast = text
+        toastTask?.cancel()
+        toastTask = Task {
+            try? await Task.sleep(for: .seconds(3))
+            if !Task.isCancelled { toast = nil }
+        }
+    }
+
+    /// Copie le code dans le presse-papiers ; collé dans le planificateur de TFT,
+    /// les champions sont surlignés dans le shop (fonction officielle du jeu).
+    func copy(_ comp: Comp) {
+        guard let code = teamCode(for: comp) else {
+            showToast("Codes du planificateur indisponibles pour ce set")
+            return
+        }
+        NSPasteboard.general.clearContents()
+        NSPasteboard.general.setString(code, forType: .string)
+        showToast("Code copié · colle-le dans le planificateur de TFT (⌘V)")
+    }
+
     func fetchPlannerCodesIfNeeded() async {
         guard let f = file, f.teamPlannerCodes == nil, fetchedPlannerCodes == nil else { return }
         let url = URL(string: "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/tftchampions-teamplanner.json")!

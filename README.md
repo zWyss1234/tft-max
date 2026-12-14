@@ -8,6 +8,8 @@ Compagnon Mac pour Teamfight Tactics : un panneau flottant au-dessus du jeu, ave
 - Lancer `~/Applications/TFT Max.app` (icône grille dans la barre de menus, pas d'icône dans le Dock).
 - **⌃⌥T** : afficher / cacher le panneau (ou le bouton œil barré).
 - **⌃⌥M** : mode mini, une petite barre avec la compo suivie (dernière ouverte), son carry et ses 3 objets. Double-clic ou ⌃⌥M pour regrandir.
+- **Copier pour TFT** (fiche, liste ou barre mini, ⇧⌘C dans une fiche) : code du planificateur d'équipe ; collé dans TFT (⌘V), les champions sont surlignés dans le shop.
+- Filtres rapides : Toutes / Reroll / Niveau 8.
 - Échap : revenir à la liste.
 - Menu de la barre : recharger les compos, mettre à jour les données Riot, ouvrir `comps.json`, quitter.
 

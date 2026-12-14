@@ -30,6 +30,9 @@ struct MiniBar: View {
                     .lineLimit(1)
             }
             Spacer(minLength: 0)
+            if let comp = store.pinned, store.teamCode(for: comp) != nil {
+                PanelButton(symbol: store.toast == nil ? "doc.on.doc" : "checkmark", help: "Copier pour TFT") { store.copy(comp) }
+            }
             PanelButton(symbol: "arrow.up.left.and.arrow.down.right", help: "Agrandir (⌃⌥M)") { store.compact = false }
             PanelButton(symbol: "eye.slash", help: "Cacher (⌃⌥T pour revenir)") { store.onHide?() }
         }
