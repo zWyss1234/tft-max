@@ -1,17 +1,24 @@
 import AppKit
 import SwiftUI
+import Carbon.HIToolbox
 
 @MainActor final class AppDelegate: NSObject, NSApplicationDelegate {
     let store = Store()
     var panel: FloatingPanel!
     var statusItem: NSStatusItem!
-    var hotKey: HotKey?
+    var hotKeys: [HotKey] = []
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         panel = FloatingPanel(content: RootView().environment(store))
+        store.onCompactChange = { [weak self] in self?.panel.setCompact($0) }
+        store.onHide = { [weak self] in self?.panel.orderOut(nil) }
         setUpMenu()
-        hotKey = HotKey { [weak self] in self?.togglePanel() } // ⌃⌥T
+        hotKeys = [
+            HotKey(keyCode: kVK_ANSI_T, id: 1) { [weak self] in self?.togglePanel() },   // ⌃⌥T cacher / afficher
+            HotKey(keyCode: kVK_ANSI_M, id: 2) { [weak self] in self?.toggleCompact() }, // ⌃⌥M mini / grand
+        ]
         store.reload()
+        if store.compact { panel.setCompact(true, animate: false) }
         panel.show()
         if let out = ProcessInfo.processInfo.environment["TFTMAX_SNAPSHOT"] { snapshot(to: out) }
     }
@@ -46,6 +53,7 @@ import SwiftUI
             menu.addItem(i)
         }
         add("Afficher / cacher (⌃⌥T)", #selector(togglePanel))
+        add("Mode mini / grand (⌃⌥M)", #selector(toggleCompact))
         menu.addItem(.separator())
         add("Recharger les compos", #selector(reload), "r")
         add("Mettre à jour les données Riot", #selector(refreshRiot))
@@ -56,6 +64,10 @@ import SwiftUI
     }
 
     @objc func togglePanel() { panel.isVisible ? panel.orderOut(nil) : panel.show() }
+    @objc func toggleCompact() {
+        if !panel.isVisible { panel.show() }
+        store.compact.toggle()
+    }
     @objc func reload() { store.reload() }
     @objc func refreshRiot() { Task { await store.refreshRiot() } }
     @objc func openComps() { NSWorkspace.shared.open(store.compsURL) }

@@ -87,6 +87,7 @@ struct CompDetailView: View {
         }
         .scrollIndicators(.never)
         .navigationTitle(comp.name)
+        .onAppear { store.pinnedID = comp.id } // suivie dans la barre mini
     }
 
     func cheaperFirst(_ a: TFTMaxCore.Unit, _ b: TFTMaxCore.Unit) -> Bool {

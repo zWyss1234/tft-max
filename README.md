@@ -6,7 +6,9 @@ Compagnon Mac pour Teamfight Tactics : un panneau flottant au-dessus du jeu, ave
 
 ## Utiliser
 - Lancer `~/Applications/TFT Max.app` (icône grille dans la barre de menus, pas d'icône dans le Dock).
-- **⌃⌥T** : afficher / cacher le panneau. Échap : revenir à la liste.
+- **⌃⌥T** : afficher / cacher le panneau (ou le bouton œil barré).
+- **⌃⌥M** : mode mini, une petite barre avec la compo suivie (dernière ouverte), son carry et ses 3 objets. Double-clic ou ⌃⌥M pour regrandir.
+- Échap : revenir à la liste.
 - Menu de la barre : recharger les compos, mettre à jour les données Riot, ouvrir `comps.json`, quitter.
 
 ## Mettre à jour les compos (chaque patch)

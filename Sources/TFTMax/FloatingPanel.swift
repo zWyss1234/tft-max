@@ -45,6 +45,33 @@ final class FloatingPanel: NSPanel, NSWindowDelegate {
         setFrameAutosaveName("TFTMaxPanel")
     }
 
+    static let miniSize = NSSize(width: 340, height: 44)
+    static let fullMinSize = NSSize(width: 320, height: 360)
+
+    /// Passe du grand panneau à la barre mini (et inversement), en gardant le coin haut-droit en place.
+    func setCompact(_ compact: Bool, animate: Bool = true) {
+        for b in [NSWindow.ButtonType.closeButton, .miniaturizeButton, .zoomButton] {
+            standardWindowButton(b)?.isHidden = compact
+        }
+        let d = UserDefaults.standard
+        let target: NSRect
+        if compact {
+            if frame.height > Self.miniSize.height + 20 { d.set(NSStringFromRect(frame), forKey: "fullFrame") }
+            styleMask.remove(.resizable)
+            minSize = Self.miniSize
+            target = NSRect(x: frame.maxX - Self.miniSize.width, y: frame.maxY - Self.miniSize.height,
+                            width: Self.miniSize.width, height: Self.miniSize.height)
+        } else {
+            styleMask.insert(.resizable)
+            minSize = Self.fullMinSize
+            var full = d.string(forKey: "fullFrame").map(NSRectFromString)?.size ?? NSSize(width: 380, height: 600)
+            if full.height < Self.fullMinSize.height { full = NSSize(width: 380, height: 600) }
+            target = NSRect(x: frame.maxX - full.width, y: frame.maxY - full.height,
+                            width: full.width, height: full.height)
+        }
+        setFrame(target, display: true, animate: animate)
+    }
+
     override var canBecomeKey: Bool { true }
 
     func show() {

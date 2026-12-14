@@ -14,6 +14,22 @@ final class Store {
 
     let cache = DDragonCache(root: DDragonCache.defaultRoot)
 
+    /// Mode mini : une petite barre avec la compo suivie, au lieu du grand panneau.
+    var compact = UserDefaults.standard.bool(forKey: "compact") {
+        didSet {
+            UserDefaults.standard.set(compact, forKey: "compact")
+            onCompactChange?(compact)
+        }
+    }
+    /// Dernière compo ouverte, affichée dans la barre mini.
+    var pinnedID = UserDefaults.standard.string(forKey: "pinnedID") {
+        didSet { UserDefaults.standard.set(pinnedID, forKey: "pinnedID") }
+    }
+    var pinned: Comp? { file?.comps.first { $0.id == pinnedID } }
+
+    @ObservationIgnored var onCompactChange: ((Bool) -> Void)?
+    @ObservationIgnored var onHide: (() -> Void)?
+
     /// `comps.json` du dépôt par défaut (modifiable à la main), sinon la copie dans l'app.
     var compsURL: URL {
         if let p = UserDefaults.standard.string(forKey: "compsPath") {

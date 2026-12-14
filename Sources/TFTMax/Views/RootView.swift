@@ -7,6 +7,10 @@ struct RootView: View {
     @State private var path: [Comp] = []
 
     var body: some View {
+        if store.compact { MiniBar() } else { full }
+    }
+
+    var full: some View {
         VStack(spacing: 0) {
             header
             Picker("Onglet", selection: $tab) {
@@ -57,9 +61,11 @@ struct RootView: View {
                     .background(Theme.surface, in: Capsule())
                     .help("Compos mises à jour le \(Self.frenchDate(f.updated))")
             }
+            PanelButton(symbol: "arrow.down.right.and.arrow.up.left", help: "Mode mini (⌃⌥M)") { store.compact = true }
+            PanelButton(symbol: "eye.slash", help: "Cacher (⌃⌥T pour revenir)") { store.onHide?() }
         }
         .padding(.leading, 76) // laisse la place aux boutons rouge / jaune / vert
-        .padding(.trailing, Theme.Space.m)
+        .padding(.trailing, Theme.Space.s)
         .frame(height: 28)
         .padding(.top, 2)
         .padding(.bottom, Theme.Space.s)
