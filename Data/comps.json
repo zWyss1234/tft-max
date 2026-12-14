@@ -807,5 +807,12 @@
       "augments": [],
       "note": "Placement indicatif : tanks devant, carry dans un coin."
     }
-  ]
+  ],
+  "teamPlannerCodes": {
+    "DA_19_Ahri": 1001,
+    "DA_Ekko19": 1020,
+    "DA_Neeko19": 1052,
+    "DA_Vi19": 1080,
+    "DA_Yasuo19": 1085
+  }
 }

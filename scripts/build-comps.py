@@ -69,6 +69,12 @@ def team_planner_codes(setnum):
         if key in data:
             print(f"Codes du planificateur trouvés : {where}")
             return {c["character_id"]: c["team_planner_code"] for c in data[key]}
+    # Codes relevés à la main depuis le jeu (Data/teamplanner-<set>.json).
+    manual = os.path.join(os.path.dirname(__file__), "..", "Data", f"teamplanner-{setnum}.json")
+    if os.path.exists(manual):
+        data = {k: v for k, v in json.load(open(manual)).items() if not k.startswith("_")}
+        print(f"Codes du planificateur relevés à la main : {len(data)}")
+        return data
     print(f"Pas encore de codes du planificateur pour {key} : bouton « Copier pour TFT » désactivé.")
     return {}
 
