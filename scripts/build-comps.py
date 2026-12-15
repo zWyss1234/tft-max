@@ -129,7 +129,7 @@ def main(src, dst):
     comps = []
     for i, c in enumerate(meta["comps"]):
         names = [trait_fr[t] for t in c["traits"]]
-        name = " · ".join(names)
+        name = c.get("name") or " · ".join(names)
         if c.get("namePrefix"):
             name = f"{c['namePrefix']} {name}"
         items = c["items"]
@@ -145,10 +145,12 @@ def main(src, dst):
                 "row": r, "col": col,
             })
         label, levels = STYLES[c["style"]]
+        levels = c.get("levels", levels)
         comps.append({
             "id": f"c{i+1}", "name": name, "tier": c["tier"], "style": label, "levels": levels,
             "units": units, "augments": c.get("augments", []),
             "note": c.get("note", "Placement indicatif : tanks devant, carry dans un coin."),
+            "traits": names,
         })
 
     out = {k: meta[k] for k in ("set", "patch", "updated", "ddragonVersion")}

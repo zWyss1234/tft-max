@@ -30,7 +30,7 @@ struct CopyToGameButton: View {
         .keyboardShortcut("c", modifiers: [.command, .shift])
         .help(enabled
               ? "Copie le code du planificateur d'équipe (⇧⌘C). Colle-le dans TFT : les champions seront surlignés dans ton shop."
-              : "Codes du planificateur indisponibles pour ce set.")
+              : "Il manque encore le code du planificateur d’un champion de cette compo.")
     }
 }
 

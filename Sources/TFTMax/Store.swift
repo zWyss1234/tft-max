@@ -54,7 +54,7 @@ final class Store {
     /// les champions sont surlignés dans le shop (fonction officielle du jeu).
     func copy(_ comp: Comp) {
         guard let code = teamCode(for: comp) else {
-            showToast("Codes du planificateur indisponibles pour ce set")
+            showToast("Code indisponible : il manque un champion de cette compo")
             return
         }
         NSPasteboard.general.clearContents()
