@@ -30,6 +30,6 @@ puis dans TFT ouvre le planificateur d'équipe et colle (⌘V) :
 les champions de la compo sont surlignés dans ton shop.
 
 À SAVOIR
-- Compos du patch 19.1 (Set 19). Pour les mises à jour, demande la nouvelle version.
+- Les compos se mettent à jour toutes seules chaque semaine (il faut juste Internet).
 - Infos fixes uniquement (aucune lecture de ta partie) : conforme aux règles Riot.
 - TFT Max n'est ni approuvé ni soutenu par Riot Games.
