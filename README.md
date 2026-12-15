@@ -32,3 +32,7 @@ Sources : Data Dragon (noms FR, icônes), tier lists publiques lues à la main (
 ./scripts/package.sh
 ```
 Donne `dist/TFT Max.zip` (appli + `Lis-moi.txt` : installation, premier lancement, raccourcis).
+
+## Mise à jour automatique des compos
+Un agent cloud met à jour `Data/comps.json` chaque jeudi (consigne : `docs/agent-meta.md`, contrôle : `scripts/check-comps.py`).
+L'appli télécharge la liste depuis GitHub au lancement puis toutes les 6 heures, et garde la plus récente.

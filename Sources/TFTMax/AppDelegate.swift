@@ -18,6 +18,13 @@ import Carbon.HIToolbox
             HotKey(keyCode: kVK_ANSI_M, id: 2) { [weak self] in self?.toggleCompact() }, // ⌃⌥M mini / grand
         ]
         store.reload()
+        // Nouvelle liste de compos : au lancement, puis toutes les 6 heures.
+        Task { [store] in
+            while true {
+                await store.checkForUpdate()
+                try? await Task.sleep(for: .seconds(6 * 3600))
+            }
+        }
         if store.compact { panel.setCompact(true, animate: false) }
         panel.show()
         if let out = ProcessInfo.processInfo.environment["TFTMAX_SNAPSHOT"] { snapshot(to: out) }
@@ -56,6 +63,7 @@ import Carbon.HIToolbox
         add("Mode mini / grand (⌃⌥M)", #selector(toggleCompact))
         menu.addItem(.separator())
         add("Recharger les compos", #selector(reload), "r")
+        add("Chercher une nouvelle liste de compos", #selector(checkUpdate))
         add("Mettre à jour les données Riot", #selector(refreshRiot))
         add("Ouvrir comps.json", #selector(openComps))
         menu.addItem(.separator())
@@ -73,6 +81,7 @@ import Carbon.HIToolbox
         store.compact.toggle()
     }
     @objc func reload() { store.reload() }
+    @objc func checkUpdate() { Task { await store.checkForUpdate() } }
     @objc func refreshRiot() { Task { await store.refreshRiot() } }
     @objc func openComps() { NSWorkspace.shared.open(store.compsURL) }
     @objc func quit() { NSApp.terminate(nil) }

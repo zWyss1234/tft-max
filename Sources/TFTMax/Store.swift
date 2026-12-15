@@ -75,15 +75,44 @@ final class Store {
     @ObservationIgnored var onCompactChange: ((Bool) -> Void)?
     @ObservationIgnored var onHide: (() -> Void)?
 
-    /// `comps.json` du dépôt par défaut (modifiable à la main), sinon la copie dans l'app.
+    /// Liste publiée sur GitHub, mise à jour chaque semaine par l'agent méta.
+    static let remoteURL = URL(string: "https://raw.githubusercontent.com/zWyss1234/tft-max/main/Data/comps.json")!
+    static let remoteCache = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+        .appendingPathComponent("TFTMax/comps-en-ligne.json")
+
+    /// Le `comps.json` le plus récent (champ « updated ») parmi : réglage `compsPath`,
+    /// copie du dépôt local, dernière liste téléchargée, copie rangée dans l'app.
     var compsURL: URL {
         if let p = UserDefaults.standard.string(forKey: "compsPath") {
             return URL(fileURLWithPath: (p as NSString).expandingTildeInPath)
         }
         let repo = FileManager.default.homeDirectoryForCurrentUser
             .appendingPathComponent("Claude/Projects/tft-max/Data/comps.json")
-        if FileManager.default.fileExists(atPath: repo.path) { return repo }
-        return Bundle.main.url(forResource: "comps", withExtension: "json") ?? repo
+        let candidates = [repo, Self.remoteCache, Bundle.main.url(forResource: "comps", withExtension: "json")]
+            .compactMap { $0 }
+            .filter { FileManager.default.fileExists(atPath: $0.path) }
+        func updated(_ u: URL) -> String { (try? CompsLoader.load(from: u))?.updated ?? "" }
+        // À date égale, l'ordre ci-dessus l'emporte (le dépôt local d'abord).
+        return candidates.enumerated().max { a, b in
+            let (ua, ub) = (updated(a.element), updated(b.element))
+            return ua == ub ? a.offset > b.offset : ua < ub
+        }?.element ?? repo
+    }
+
+    /// Télécharge la dernière liste publiée ; si elle est plus récente, l'affiche.
+    func checkForUpdate() async {
+        var req = URLRequest(url: Self.remoteURL)
+        req.cachePolicy = .reloadIgnoringLocalCacheData
+        guard let (data, resp) = try? await URLSession.shared.data(for: req),
+              (resp as? HTTPURLResponse)?.statusCode == 200,
+              let remote = try? JSONDecoder().decode(CompsFile.self, from: data),
+              CompsLoader.validate(remote).isEmpty else { return }
+        let current = file?.updated ?? ""
+        guard remote.updated > current else { return }
+        try? FileManager.default.createDirectory(at: Self.remoteCache.deletingLastPathComponent(), withIntermediateDirectories: true)
+        guard (try? data.write(to: Self.remoteCache, options: .atomic)) != nil else { return }
+        reload()
+        showToast("Compos mises à jour · patch \(remote.patch)")
     }
 
     var version: String { file?.ddragonVersion ?? "16.24.1" }
