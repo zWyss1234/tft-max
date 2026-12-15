@@ -1,6 +1,5 @@
 {
   "_source": "Codes copiés depuis le planificateur d'équipe de TFT (Set 19), décodés : 02 + 3 hexa par champion + TFTSet19. Ordre alphabétique vérifié. Vérifié en jeu le 14/12/2026 (Pentakill · Attaquant : Olaf bien surligné).",
-  "_a_confirmer": "Les deux Akali (K/DA et True Damage) ont donné 1004 dans deux codes différents ; l'autre est 1002 ou 1003. Code à relever : Akali K/DA puis Akali True Damage.",
   "_codes_jeu": [
     "023f63e93fc41c41740942843843d445TFTSet19",
     "023f03f23f83f43ef3f74013ec3fe400TFTSet19",
@@ -14,9 +13,13 @@
     "02421000000000000000000000000000TFTSet19",
     "023ec3f13f53fb3ff40440540640b40cTFTSet19",
     "0244f41a44b44842242342542642a42cTFTSet19",
-    "0243343643b43c440441443000000000TFTSet19"
+    "0243343643b43c440441443000000000TFTSet19",
+    "023ec000000000000000000000000000TFTSet19",
+    "023ea000000000000000000000000000TFTSet19"
   ],
   "DA_19_Ahri": 1001,
+  "DA_Akali_TrueDamage19": 1002,
+  "DA_AkaliKDA19": 1004,
   "DA_Alistar19": 1005,
   "DA_Alune19": 1006,
   "DA_Amumu19": 1007,
