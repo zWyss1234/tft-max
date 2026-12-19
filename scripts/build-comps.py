@@ -19,7 +19,7 @@ MELEE = {
     "Jax", "Leona", "Vi", "Lillia", "Kayn", "Camille", "Amumu", "Briar", "Viego", "Yasuo", "Yone",
     "Kobuko", "Garen", "Gragas", "Ekko", "Evelynn", "Akali KDA", "Annie", "Kennen", "Nidalee",
     "Sett", "Wukong", "Illaoi", "Braum", "Rell", "Mordekaiser", "Renekton", "Shyvana", "Dr. Mundo",
-    "Lee Sin", "Qiyana", "Katarina", "Gwen", "Alistar", "Rakan", "Locke", "Swain", "Nunu & Willump",
+    "Lee Sin", "Qiyana", "Akali True Damage", "Katarina", "Gwen", "Alistar", "Rakan", "Locke", "Swain", "Nunu & Willump",
 }
 TANK_ITEMS = {"Gargoyle Stoneplate", "Sunfire Cape", "Warmog's Armor", "Spirit Visage", "Crownguard"}
 
@@ -121,6 +121,7 @@ def main(src, dst):
     tr_fr = fetch(v, "fr_FR", "tft-trait")
     champ_ids = by_name(ch_en, s)
     champ_ids["Akali KDA"] = next(k for k in ch_en if "AkaliKDA" in k)
+    champ_ids["Akali True Damage"] = next(k for k in ch_en if "Akali_TrueDamage" in k)
     trait_fr = {}
     for k, t in tr_en.items():
         if str(s) in k and "Unique" not in k and k in tr_fr:
