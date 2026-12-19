@@ -14,19 +14,22 @@ Jamais de taux de victoire de Légendes, rien sur les adversaires, rien de calcu
    - Patch différent (ex. 19.2 en ligne, 19.1d publié) → mets à jour, quelle que soit la date.
    - Même patch et `updated` de moins de 3 jours → arrête-toi : rien à faire.
    - Même patch mais plus ancien → mets à jour (les stats se sont étoffées).
-2. Relève la méta du patch en cours en croisant au moins deux de ces sites :
-   tftanalytics.com/en/comps (le plus gros échantillon), metatft.cc/en, bunnymuffins.lol/meta,
-   tft-coaching.com/tier-lists, op.gg/tft/meta-trends/comps.
-   Si un site ne répond pas (domaine bloqué, ENOTFOUND), essaie **tous** les autres avant de conclure ;
-   si aucun ne répond, utilise WebSearch, et si tu n'as toujours pas deux sources, ne publie rien et dis
-   clairement dans ton résumé quels domaines il faut autoriser dans l'environnement cloud.
-   Si le patch a moins de 3 jours, les stats sont minces : privilégie les sites éditoriaux (BunnyMuffins,
-   TFT Coaching) et garde les compos de la semaine précédente encore valables.
+2. Relève la méta du patch en cours **sur MetaTFT** : c'est la référence choisie par le joueur.
+   Page : https://www.metatft.cc/en/comps (ou https://metatft.cc/en). Prends le classement
+   toutes régions (« Global ») et Gold+ si la page te laisse choisir ; sinon ce qu'elle affiche.
+   Ignore la section « Offbeat comps » (compos marginales du serveur chinois).
+   Tu reprends de MetaTFT, sans les modifier : le tier (S/A/B…), l'ordre (place moyenne),
+   les champions (Core puis Swappable) et les objets affichés sous chaque champion.
+   Seulement si MetaTFT ne répond pas (domaine bloqué, page vide) : essaie
+   tftanalytics.com/en/comps puis op.gg/tft/meta-trends/comps, et dis-le dans le message de commit.
+   Si aucun ne répond, ne publie rien et dis quels domaines autoriser dans l'environnement cloud.
 3. Écris `scripts/meta-<patch>.json` en copiant le format de la version précédente :
-   - 9 à 12 compos, tiers S / A / B d'après le consensus des sources (moyenne de placement) ;
+   - les 9 à 12 premières compos de MetaTFT, dans son ordre, avec ses tiers (garde S, A et B ;
+     laisse C et D de côté, sauf s'il en faut pour arriver à 9) ;
    - `name` = carry + trait ou style, en français (« Jax reroll », « Kayle Pentakill ») ;
    - 7 à 9 champions (noms anglais exacts de Data Dragon), le premier de `items` est le carry ;
-   - 3 objets pour le carry et le tank principal (noms anglais exacts) ;
+   - les objets de MetaTFT (3 max) pour le carry, le tank principal et un 2e porteur s'il y en a
+     (noms anglais exacts ; laisse de côté emblèmes et objets que check-comps refuse) ;
    - `style` ∈ « Fast 8 », « Slow Roll (5) », « Slow Roll (6) », « Slow Roll (7) » ;
    - `levels` : 2 à 4 repères courts en français tirés des sources ;
    - `updated` = date du jour, `ddragonVersion` = dernière version de
