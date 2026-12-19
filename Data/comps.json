@@ -1,95 +1,12 @@
 {
   "set": 19,
   "patch": "19.2b",
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "ddragonVersion": "16.24.1",
-  "source": "Croisement lu à la main le 2026-12-19 : tftanalytics.com (19.2, 211 637 parties), metatft.cc (19.2), bunnymuffins.lol (19.2b).",
+  "source": "Croisement lu à la main le 2026-12-19 : tftanalytics.com (19.2, 435 868 parties), metatft.cc (19.2), op.gg (19.2, Platine+, 3,3 M plateaux), bunnymuffins.lol (19.2b).",
   "comps": [
     {
       "id": "c1",
-      "name": "Kayle Pentakill",
-      "tier": "S",
-      "style": "Niveau 8 rapide",
-      "levels": [
-        "Niv. 6 au 3-2 (Bard, Galio, Swain), garde 30 PO",
-        "Niv. 8 au 4-1, roll pour Kayle 2 étoiles",
-        "Niv. 9 pour Smeech"
-      ],
-      "units": [
-        {
-          "champion": "DA_Olaf19",
-          "items": [],
-          "carry": false,
-          "row": 1,
-          "col": 4
-        },
-        {
-          "champion": "DA_Bard19",
-          "items": [],
-          "carry": false,
-          "row": 4,
-          "col": 2
-        },
-        {
-          "champion": "DA_Galio19",
-          "items": [],
-          "carry": false,
-          "row": 1,
-          "col": 3
-        },
-        {
-          "champion": "DA_Swain19",
-          "items": [],
-          "carry": false,
-          "row": 1,
-          "col": 5
-        },
-        {
-          "champion": "DA_Kayle19",
-          "items": [
-            "DA_GuinsoosRageblade",
-            "DA_StrikersFlail",
-            "DA_JeweledGauntlet"
-          ],
-          "carry": true,
-          "row": 4,
-          "col": 1
-        },
-        {
-          "champion": "DA_Locke19",
-          "items": [],
-          "carry": false,
-          "row": 1,
-          "col": 2
-        },
-        {
-          "champion": "DA_Mel19",
-          "items": [],
-          "carry": false,
-          "row": 4,
-          "col": 7
-        },
-        {
-          "champion": "DA_Yorick19",
-          "items": [
-            "DA_SpiritVisage",
-            "DA_Crownguard",
-            "DA_GargoyleStoneplate"
-          ],
-          "carry": false,
-          "row": 1,
-          "col": 6
-        }
-      ],
-      "augments": [],
-      "note": "Placement indicatif : tanks devant, carry dans un coin.",
-      "traits": [
-        "Pentakill",
-        "Jazz"
-      ]
-    },
-    {
-      "id": "c2",
       "name": "Jhin Classique",
       "tier": "S",
       "style": "Niveau 8 rapide",
@@ -168,6 +85,89 @@
       "note": "Placement indicatif : tanks devant, carry dans un coin.",
       "traits": [
         "Classique",
+        "Jazz"
+      ]
+    },
+    {
+      "id": "c2",
+      "name": "Kayle Pentakill",
+      "tier": "S",
+      "style": "Niveau 8 rapide",
+      "levels": [
+        "Niv. 6 au 3-2 (Bard, Galio, Swain), garde 30 PO",
+        "Niv. 8 au 4-1, roll pour Kayle 2 étoiles",
+        "Niv. 9 pour Smeech"
+      ],
+      "units": [
+        {
+          "champion": "DA_Olaf19",
+          "items": [],
+          "carry": false,
+          "row": 1,
+          "col": 4
+        },
+        {
+          "champion": "DA_Bard19",
+          "items": [],
+          "carry": false,
+          "row": 4,
+          "col": 2
+        },
+        {
+          "champion": "DA_Galio19",
+          "items": [],
+          "carry": false,
+          "row": 1,
+          "col": 3
+        },
+        {
+          "champion": "DA_Swain19",
+          "items": [],
+          "carry": false,
+          "row": 1,
+          "col": 5
+        },
+        {
+          "champion": "DA_Kayle19",
+          "items": [
+            "DA_GuinsoosRageblade",
+            "DA_StrikersFlail",
+            "DA_JeweledGauntlet"
+          ],
+          "carry": true,
+          "row": 4,
+          "col": 1
+        },
+        {
+          "champion": "DA_Locke19",
+          "items": [],
+          "carry": false,
+          "row": 1,
+          "col": 2
+        },
+        {
+          "champion": "DA_Mel19",
+          "items": [],
+          "carry": false,
+          "row": 4,
+          "col": 7
+        },
+        {
+          "champion": "DA_Yorick19",
+          "items": [
+            "DA_SpiritVisage",
+            "DA_Crownguard",
+            "DA_GargoyleStoneplate"
+          ],
+          "carry": false,
+          "row": 1,
+          "col": 6
+        }
+      ],
+      "augments": [],
+      "note": "Placement indicatif : tanks devant, carry dans un coin.",
+      "traits": [
+        "Pentakill",
         "Jazz"
       ]
     },
@@ -256,91 +256,8 @@
     },
     {
       "id": "c4",
-      "name": "Jax reroll",
-      "tier": "S",
-      "style": "Reroll niveau 6",
-      "levels": [
-        "Niv. 6 au 3-2, roll au-dessus de 50 PO",
-        "Jax, Nasus, Séraphine, Kennen, Lillia 3 étoiles",
-        "Puis niv. 8 pour Leona et Vi"
-      ],
-      "units": [
-        {
-          "champion": "DA_Kennen19",
-          "items": [],
-          "carry": false,
-          "row": 1,
-          "col": 4
-        },
-        {
-          "champion": "DA_Lillia19",
-          "items": [],
-          "carry": false,
-          "row": 1,
-          "col": 3
-        },
-        {
-          "champion": "DA_Jax19",
-          "items": [
-            "DA_TitansResolve",
-            "DA_Bloodthirster",
-            "DA_SpearOfShojin"
-          ],
-          "carry": true,
-          "row": 1,
-          "col": 5
-        },
-        {
-          "champion": "DA_Nasus19",
-          "items": [
-            "DA_Crownguard",
-            "DA_WarmogsArmor",
-            "DA_SpiritVisage"
-          ],
-          "carry": false,
-          "row": 1,
-          "col": 2
-        },
-        {
-          "champion": "DA_Seraphine19_Indie",
-          "items": [],
-          "carry": false,
-          "row": 4,
-          "col": 1
-        },
-        {
-          "champion": "DA_KSante19",
-          "items": [],
-          "carry": false,
-          "row": 1,
-          "col": 6
-        },
-        {
-          "champion": "DA_Leona19",
-          "items": [],
-          "carry": false,
-          "row": 2,
-          "col": 1
-        },
-        {
-          "champion": "DA_Vi19",
-          "items": [],
-          "carry": false,
-          "row": 2,
-          "col": 7
-        }
-      ],
-      "augments": [],
-      "note": "Placement indicatif : tanks devant, carry dans un coin.",
-      "traits": [
-        "Garde du corps",
-        "EDM"
-      ]
-    },
-    {
-      "id": "c5",
       "name": "Qiyana reroll",
-      "tier": "A",
+      "tier": "S",
       "style": "Reroll niveau 6",
       "levels": [
         "Niv. 5 au 3-1, niv. 6 au 3-2",
@@ -424,90 +341,90 @@
       ]
     },
     {
-      "id": "c6",
-      "name": "Vayne Tireur",
-      "tier": "A",
-      "style": "Niveau 8 rapide",
+      "id": "c5",
+      "name": "Jax reroll",
+      "tier": "S",
+      "style": "Reroll niveau 6",
       "levels": [
-        "Niv. 7 au 3-5",
-        "Niv. 8 au 4-1, roll pour Vayne 2 étoiles",
-        "Niv. 9 pour Pyke"
+        "Niv. 6 au 3-2, roll au-dessus de 50 PO",
+        "Jax, Nasus, Séraphine, Kennen, Lillia 3 étoiles",
+        "Puis niv. 8 pour Leona et Vi"
       ],
       "units": [
         {
-          "champion": "DA_Olaf19",
+          "champion": "DA_Kennen19",
           "items": [],
           "carry": false,
           "row": 1,
           "col": 4
         },
         {
-          "champion": "DA_Gnar19",
-          "items": [],
-          "carry": false,
-          "row": 4,
-          "col": 2
-        },
-        {
-          "champion": "DA_Taric19",
+          "champion": "DA_Lillia19",
           "items": [],
           "carry": false,
           "row": 1,
           "col": 3
         },
         {
-          "champion": "DA_Graves19",
-          "items": [],
-          "carry": false,
-          "row": 4,
-          "col": 7
-        },
-        {
-          "champion": "DA_Vayne19",
+          "champion": "DA_Jax19",
           "items": [
-            "DA_GuinsoosRageblade",
-            "DA_InfinityEdge",
-            "DA_KrakensFury"
+            "DA_TitansResolve",
+            "DA_Bloodthirster",
+            "DA_SpearOfShojin"
           ],
           "carry": true,
-          "row": 4,
-          "col": 1
-        },
-        {
-          "champion": "DA_Yorick19",
-          "items": [],
-          "carry": false,
           "row": 1,
           "col": 5
         },
         {
-          "champion": "DA_Zac19",
+          "champion": "DA_Nasus19",
           "items": [
             "DA_Crownguard",
-            "DA_GargoyleStoneplate",
-            "DA_WarmogsArmor"
+            "DA_WarmogsArmor",
+            "DA_SpiritVisage"
           ],
           "carry": false,
           "row": 1,
           "col": 2
         },
         {
-          "champion": "DA_Pyke19",
+          "champion": "DA_Seraphine19_Indie",
+          "items": [],
+          "carry": false,
+          "row": 4,
+          "col": 1
+        },
+        {
+          "champion": "DA_KSante19",
           "items": [],
           "carry": false,
           "row": 1,
           "col": 6
+        },
+        {
+          "champion": "DA_Leona19",
+          "items": [],
+          "carry": false,
+          "row": 2,
+          "col": 1
+        },
+        {
+          "champion": "DA_Vi19",
+          "items": [],
+          "carry": false,
+          "row": 2,
+          "col": 7
         }
       ],
       "augments": [],
       "note": "Placement indicatif : tanks devant, carry dans un coin.",
       "traits": [
-        "Tireur",
-        "Colosse"
+        "Garde du corps",
+        "EDM"
       ]
     },
     {
-      "id": "c7",
+      "id": "c6",
       "name": "Draven reroll",
       "tier": "A",
       "style": "Reroll niveau 7",
@@ -594,7 +511,7 @@
       ]
     },
     {
-      "id": "c8",
+      "id": "c7",
       "name": "Jinx Jazz",
       "tier": "A",
       "style": "Niveau 8 rapide",
@@ -674,6 +591,89 @@
       "traits": [
         "Jazz",
         "Ionic Spark"
+      ]
+    },
+    {
+      "id": "c8",
+      "name": "Vayne Tireur",
+      "tier": "A",
+      "style": "Niveau 8 rapide",
+      "levels": [
+        "Niv. 7 au 3-5",
+        "Niv. 8 au 4-1, roll pour Vayne 2 étoiles",
+        "Niv. 9 pour Pyke"
+      ],
+      "units": [
+        {
+          "champion": "DA_Olaf19",
+          "items": [],
+          "carry": false,
+          "row": 1,
+          "col": 4
+        },
+        {
+          "champion": "DA_Gnar19",
+          "items": [],
+          "carry": false,
+          "row": 4,
+          "col": 2
+        },
+        {
+          "champion": "DA_Taric19",
+          "items": [],
+          "carry": false,
+          "row": 1,
+          "col": 3
+        },
+        {
+          "champion": "DA_Graves19",
+          "items": [],
+          "carry": false,
+          "row": 4,
+          "col": 7
+        },
+        {
+          "champion": "DA_Vayne19",
+          "items": [
+            "DA_GuinsoosRageblade",
+            "DA_InfinityEdge",
+            "DA_KrakensFury"
+          ],
+          "carry": true,
+          "row": 4,
+          "col": 1
+        },
+        {
+          "champion": "DA_Yorick19",
+          "items": [],
+          "carry": false,
+          "row": 1,
+          "col": 5
+        },
+        {
+          "champion": "DA_Zac19",
+          "items": [
+            "DA_Crownguard",
+            "DA_GargoyleStoneplate",
+            "DA_WarmogsArmor"
+          ],
+          "carry": false,
+          "row": 1,
+          "col": 2
+        },
+        {
+          "champion": "DA_Pyke19",
+          "items": [],
+          "carry": false,
+          "row": 1,
+          "col": 6
+        }
+      ],
+      "augments": [],
+      "note": "Placement indicatif : tanks devant, carry dans un coin.",
+      "traits": [
+        "Tireur",
+        "Colosse"
       ]
     },
     {
