@@ -1,9 +1,9 @@
 {
   "set": 19,
   "patch": "19.2",
-  "updated": "2026-12-27",
+  "updated": "2026-12-30",
   "ddragonVersion": "16.24.1",
-  "source": "Classement MetaTFT (metatft.cc), patch 19.2, toutes régions, relevé le 2026-12-27 : tiers, ordre (place moyenne), champions et objets tels que MetaTFT les donne.",
+  "source": "Classement MetaTFT (metatft.cc), patch 19.2, toutes régions, relevé le 2026-12-30 : tiers, ordre (place moyenne), champions et objets tels que MetaTFT les donne ; compos jouées à moins de 1 % écartées.",
   "comps": [
     {
       "id": "c1",
@@ -12,14 +12,16 @@
       "style": "Reroll niveau 6",
       "levels": [
         "Niv. 4 au 2-3, niv. 5 au 3-1, niv. 6 au 3-2",
-        "Niv. 7 au 3-5",
-        "Niv. 8 au 4-2, puis niv. 9"
+        "Niv. 7 au 3-5, niv. 8 au 4-2",
+        "3 étoiles : Qiyana, Evelynn, Gragas"
       ],
       "units": [
         {
           "champion": "DA_Qiyana19",
           "items": [
-            "DA_Deathblade"
+            "DA_HandOfJustice",
+            "DA_HandOfJustice",
+            "DA_EdgeOfNight"
           ],
           "carry": true,
           "row": 1,
@@ -28,7 +30,9 @@
         {
           "champion": "DA_Aurora19",
           "items": [
-            "DA_Morellonomicon"
+            "DA_Morellonomicon",
+            "DA_RedBuff",
+            "DA_VoidStaff"
           ],
           "carry": false,
           "row": 4,
@@ -37,7 +41,9 @@
         {
           "champion": "DA_Graves19",
           "items": [
-            "DA_LastWhisper"
+            "DA_LastWhisper",
+            "DA_HandOfJustice",
+            "DA_EdgeOfNight"
           ],
           "carry": false,
           "row": 4,
@@ -45,7 +51,11 @@
         },
         {
           "champion": "DA_Evelynn19",
-          "items": [],
+          "items": [
+            "DA_NashorsTooth",
+            "DA_RabadonsDeathcap",
+            "DA_JeweledGauntlet"
+          ],
           "carry": false,
           "row": 1,
           "col": 3
@@ -59,7 +69,11 @@
         },
         {
           "champion": "DA_Gragas19",
-          "items": [],
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_Evenshroud",
+            "DA_SpiritVisage"
+          ],
           "carry": false,
           "row": 1,
           "col": 2
@@ -72,7 +86,7 @@
           "col": 6
         },
         {
-          "champion": "DA_Leona19",
+          "champion": "DA_KSante19",
           "items": [],
           "carry": false,
           "row": 2,
@@ -87,13 +101,284 @@
     },
     {
       "id": "c2",
-      "name": "Ashe reroll",
+      "name": "Draven reroll",
       "tier": "S",
+      "style": "Reroll niveau 7",
+      "levels": [
+        "Niv. 4 au 2-1, niv. 5 au 2-5, niv. 6 au 3-2",
+        "Niv. 7 au 3-7",
+        "3 étoiles : Draven, Braum, Kai'Sa"
+      ],
+      "units": [
+        {
+          "champion": "DA_Draven19",
+          "items": [
+            "DA_InfinityEdge",
+            "DA_SpearOfShojin",
+            "DA_StrikersFlail"
+          ],
+          "carry": true,
+          "row": 4,
+          "col": 1
+        },
+        {
+          "champion": "DA_Olaf19",
+          "items": [],
+          "carry": false,
+          "row": 1,
+          "col": 4
+        },
+        {
+          "champion": "DA_Illaoi19",
+          "items": [],
+          "carry": false,
+          "row": 1,
+          "col": 3
+        },
+        {
+          "champion": "DA_Braum19",
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_SpiritVisage",
+            "DA_Crownguard"
+          ],
+          "carry": false,
+          "row": 1,
+          "col": 5
+        },
+        {
+          "champion": "DA_Kaisa19",
+          "items": [
+            "DA_GuinsoosRageblade",
+            "DA_KrakensFury",
+            "DA_LastWhisper"
+          ],
+          "carry": false,
+          "row": 4,
+          "col": 2
+        },
+        {
+          "champion": "DA_Swain19",
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_SpiritVisage",
+            "DA_Evenshroud"
+          ],
+          "carry": false,
+          "row": 1,
+          "col": 2
+        },
+        {
+          "champion": "DA_Vayne19",
+          "items": [],
+          "carry": false,
+          "row": 4,
+          "col": 7
+        }
+      ],
+      "augments": [],
+      "note": "Placement indicatif : tanks devant, carry dans un coin.",
+      "traits": [
+        "Illbeats"
+      ]
+    },
+    {
+      "id": "c3",
+      "name": "Kayle Pentakill",
+      "tier": "A",
+      "style": "Niveau 8 rapide",
+      "levels": [
+        "Niv. 4 au 2-3, niv. 5 au 3-1, niv. 6 au 3-2",
+        "Niv. 7 au 3-5, niv. 8 au 4-2"
+      ],
+      "units": [
+        {
+          "champion": "DA_Kayle19",
+          "items": [
+            "DA_JeweledGauntlet",
+            "DA_GuinsoosRageblade",
+            "DA_StrikersFlail"
+          ],
+          "carry": true,
+          "row": 4,
+          "col": 1
+        },
+        {
+          "champion": "DA_Olaf19",
+          "items": [],
+          "carry": false,
+          "row": 1,
+          "col": 4
+        },
+        {
+          "champion": "DA_Bard19",
+          "items": [
+            "DA_VoidStaff",
+            "DA_Morellonomicon",
+            "DA_SpearOfShojin"
+          ],
+          "carry": false,
+          "row": 4,
+          "col": 2
+        },
+        {
+          "champion": "DA_Galio19",
+          "items": [],
+          "carry": false,
+          "row": 1,
+          "col": 3
+        },
+        {
+          "champion": "DA_Swain19",
+          "items": [],
+          "carry": false,
+          "row": 1,
+          "col": 5
+        },
+        {
+          "champion": "DA_Mel19",
+          "items": [
+            "DA_VoidStaff",
+            "DA_SpearOfShojin",
+            "DA_Morellonomicon"
+          ],
+          "carry": false,
+          "row": 4,
+          "col": 7
+        },
+        {
+          "champion": "DA_Yorick19",
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_SpiritVisage",
+            "DA_WarmogsArmor"
+          ],
+          "carry": false,
+          "row": 1,
+          "col": 2
+        },
+        {
+          "champion": "DA_Smeech19",
+          "items": [],
+          "carry": false,
+          "row": 4,
+          "col": 3
+        },
+        {
+          "champion": "DA_Locke19",
+          "items": [
+            "DA_ThiefsGloves"
+          ],
+          "carry": false,
+          "row": 1,
+          "col": 6
+        }
+      ],
+      "augments": [],
+      "note": "Placement indicatif : tanks devant, carry dans un coin.",
+      "traits": [
+        "Pentakill"
+      ]
+    },
+    {
+      "id": "c4",
+      "name": "Jax reroll",
+      "tier": "A",
+      "style": "Reroll niveau 6",
+      "levels": [
+        "Niv. 4 au 2-3, niv. 5 au 3-1, niv. 6 au 3-2",
+        "Niv. 7 au 5-1",
+        "3 étoiles : Jax, Kennen, Lillia, Nasus, Séraphine"
+      ],
+      "units": [
+        {
+          "champion": "DA_Jax19",
+          "items": [
+            "DA_TitansResolve",
+            "DA_SpearOfShojin",
+            "DA_Bloodthirster"
+          ],
+          "carry": true,
+          "row": 1,
+          "col": 4
+        },
+        {
+          "champion": "DA_Kennen19",
+          "items": [],
+          "carry": false,
+          "row": 1,
+          "col": 3
+        },
+        {
+          "champion": "DA_Lillia19",
+          "items": [],
+          "carry": false,
+          "row": 1,
+          "col": 5
+        },
+        {
+          "champion": "DA_Nasus19",
+          "items": [
+            "DA_SpiritVisage",
+            "DA_Crownguard",
+            "DA_WarmogsArmor"
+          ],
+          "carry": false,
+          "row": 1,
+          "col": 2
+        },
+        {
+          "champion": "DA_KSante19",
+          "items": [],
+          "carry": false,
+          "row": 1,
+          "col": 6
+        },
+        {
+          "champion": "DA_Leona19",
+          "items": [],
+          "carry": false,
+          "row": 2,
+          "col": 1
+        },
+        {
+          "champion": "DA_Seraphine19_Indie",
+          "items": [
+            "DA_Morellonomicon",
+            "DA_VoidStaff",
+            "DA_SpearOfShojin"
+          ],
+          "carry": false,
+          "row": 4,
+          "col": 1
+        },
+        {
+          "champion": "DA_Vi19",
+          "items": [
+            "DA_SteraksGage",
+            "DA_Bloodthirster",
+            "DA_HextechGunblade"
+          ],
+          "carry": false,
+          "row": 2,
+          "col": 7
+        }
+      ],
+      "augments": [],
+      "note": "Placement indicatif : tanks devant, carry dans un coin.",
+      "traits": [
+        "Garde du corps"
+      ]
+    },
+    {
+      "id": "c5",
+      "name": "Ashe reroll",
+      "tier": "A",
       "style": "Reroll niveau 6",
       "levels": [
         "Niv. 4 au 2-1, niv. 5 au 2-5, niv. 6 au 3-2",
-        "Niv. 7 au 3-5",
-        "Niv. 8 au 4-2"
+        "Niv. 7 au 3-5, niv. 8 au 4-2",
+        "3 étoiles : Ashe, Taric, Annie, Lulu, Ziggs"
       ],
       "units": [
         {
@@ -123,11 +408,7 @@
         },
         {
           "champion": "DA_Zac19",
-          "items": [
-            "DA_WarmogsArmor",
-            "DA_GargoyleStoneplate",
-            "DA_Crownguard"
-          ],
+          "items": [],
           "carry": false,
           "row": 1,
           "col": 3
@@ -136,7 +417,8 @@
           "champion": "DA_Annie19",
           "items": [
             "DA_GargoyleStoneplate",
-            "DA_Crownguard"
+            "DA_Crownguard",
+            "DA_TitansResolve"
           ],
           "carry": false,
           "row": 1,
@@ -144,7 +426,11 @@
         },
         {
           "champion": "DA_Lulu19",
-          "items": [],
+          "items": [
+            "DA_SpearOfShojin",
+            "DA_ArchangelsStaff",
+            "DA_BlueBuff"
+          ],
           "carry": false,
           "row": 4,
           "col": 7
@@ -171,21 +457,118 @@
       ]
     },
     {
-      "id": "c3",
-      "name": "Kayle Pentakill",
-      "tier": "S",
+      "id": "c6",
+      "name": "Jinx Ionic Spark",
+      "tier": "A",
       "style": "Niveau 8 rapide",
       "levels": [
-        "Niv. 4 au 2-3, niv. 5 au 3-1, niv. 6 au 3-2",
-        "Niv. 7 au 3-5",
-        "Niv. 8 au 4-2, puis niv. 9"
+        "Niv. 4 au 2-1, niv. 5 au 2-5, niv. 6 au 3-2",
+        "Niv. 7 au 3-5, niv. 8 au 4-2",
+        "Vise le niv. 9 pour compléter la compo"
       ],
       "units": [
         {
-          "champion": "DA_Kayle19",
+          "champion": "DA_Jinx19",
+          "items": [
+            "DA_GuinsoosRageblade",
+            "DA_InfinityEdge",
+            "DA_LastWhisper"
+          ],
+          "carry": true,
+          "row": 4,
+          "col": 1
+        },
+        {
+          "champion": "DA_Elise19",
+          "items": [],
+          "carry": false,
+          "row": 4,
+          "col": 2
+        },
+        {
+          "champion": "DA_Annie19",
+          "items": [],
+          "carry": false,
+          "row": 1,
+          "col": 4
+        },
+        {
+          "champion": "DA_Tibbers19",
+          "items": [],
+          "carry": false,
+          "row": 4,
+          "col": 7
+        },
+        {
+          "champion": "DA_Aurora19",
+          "items": [],
+          "carry": false,
+          "row": 4,
+          "col": 3
+        },
+        {
+          "champion": "DA_Shyvana19",
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_SpiritVisage",
+            "DA_Crownguard"
+          ],
+          "carry": false,
+          "row": 1,
+          "col": 3
+        },
+        {
+          "champion": "DA_Gwen19",
           "items": [
             "DA_JeweledGauntlet",
-            "DA_GuinsoosRageblade"
+            "DA_Morellonomicon",
+            "DA_HandOfJustice"
+          ],
+          "carry": false,
+          "row": 1,
+          "col": 5
+        },
+        {
+          "champion": "DA_MissFortune19",
+          "items": [
+            "DA_LastWhisper",
+            "DA_SpearOfShojin",
+            "DA_RedBuff"
+          ],
+          "carry": false,
+          "row": 4,
+          "col": 6
+        },
+        {
+          "champion": "DA_KSante19",
+          "items": [],
+          "carry": false,
+          "row": 1,
+          "col": 2
+        }
+      ],
+      "augments": [],
+      "note": "Placement indicatif : tanks devant, carry dans un coin.",
+      "traits": [
+        "Ionic Spark"
+      ]
+    },
+    {
+      "id": "c7",
+      "name": "Vayne Colosse",
+      "tier": "B",
+      "style": "Niveau 8 rapide",
+      "levels": [
+        "Niv. 4 au 2-1, niv. 5 au 2-5, niv. 6 au 3-2",
+        "Niv. 7 au 3-5, niv. 8 au 4-2"
+      ],
+      "units": [
+        {
+          "champion": "DA_Vayne19",
+          "items": [
+            "DA_GuinsoosRageblade",
+            "DA_KrakensFury",
+            "DA_LastWhisper"
           ],
           "carry": true,
           "row": 4,
@@ -199,59 +582,435 @@
           "col": 4
         },
         {
-          "champion": "DA_Bard19",
-          "items": [],
-          "carry": false,
-          "row": 4,
-          "col": 2
-        },
-        {
-          "champion": "DA_Galio19",
+          "champion": "DA_Taric19",
           "items": [],
           "carry": false,
           "row": 1,
           "col": 3
         },
         {
-          "champion": "DA_Swain19",
+          "champion": "DA_Graves19",
+          "items": [
+            "DA_SteraksGage",
+            "DA_HandOfJustice",
+            "DA_StrikersFlail"
+          ],
+          "carry": false,
+          "row": 4,
+          "col": 2
+        },
+        {
+          "champion": "DA_Yorick19",
           "items": [],
           "carry": false,
           "row": 1,
           "col": 5
         },
         {
-          "champion": "DA_Mel19",
-          "items": [
-            "DA_SpearOfShojin",
-            "DA_Morellonomicon"
-          ],
-          "carry": false,
-          "row": 4,
-          "col": 7
-        },
-        {
-          "champion": "DA_Yorick19",
+          "champion": "DA_Zac19",
           "items": [
             "DA_GargoyleStoneplate",
-            "DA_WarmogsArmor"
+            "DA_SpiritVisage",
+            "DA_Crownguard"
           ],
           "carry": false,
           "row": 1,
           "col": 2
         },
         {
-          "champion": "DA_Smeech19",
+          "champion": "DA_Pyke19",
+          "items": [
+            "DA_ThiefsGloves"
+          ],
+          "carry": false,
+          "row": 1,
+          "col": 6
+        },
+        {
+          "champion": "DA_Gnar19",
           "items": [],
+          "carry": false,
+          "row": 4,
+          "col": 7
+        },
+        {
+          "champion": "DA_TwistedFate19",
+          "items": [],
+          "carry": false,
+          "row": 4,
+          "col": 3
+        }
+      ],
+      "augments": [],
+      "note": "Placement indicatif : tanks devant, carry dans un coin.",
+      "traits": [
+        "Colosse"
+      ]
+    },
+    {
+      "id": "c8",
+      "name": "Malzahar reroll",
+      "tier": "B",
+      "style": "Reroll niveau 7",
+      "levels": [
+        "Niv. 4 au 2-3, niv. 5 au 3-1, niv. 6 au 3-2",
+        "Niv. 7 au 3-5",
+        "3 étoiles : Malzahar, Amumu"
+      ],
+      "units": [
+        {
+          "champion": "DA_Malzahar19",
+          "items": [
+            "DA_JeweledGauntlet",
+            "DA_RabadonsDeathcap",
+            "DA_StrikersFlail"
+          ],
+          "carry": true,
+          "row": 4,
+          "col": 1
+        },
+        {
+          "champion": "DA_Neeko19",
+          "items": [],
+          "carry": false,
+          "row": 4,
+          "col": 2
+        },
+        {
+          "champion": "DA_Lux19",
+          "items": [],
+          "carry": false,
+          "row": 4,
+          "col": 7
+        },
+        {
+          "champion": "DA_Braum19",
+          "items": [],
+          "carry": false,
+          "row": 1,
+          "col": 4
+        },
+        {
+          "champion": "DA_Ekko19",
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_SpiritVisage",
+            "DA_Crownguard"
+          ],
+          "carry": false,
+          "row": 1,
+          "col": 3
+        },
+        {
+          "champion": "DA_Alune19",
+          "items": [
+            "DA_Morellonomicon",
+            "DA_JeweledGauntlet",
+            "DA_RedBuff"
+          ],
           "carry": false,
           "row": 4,
           "col": 3
         },
         {
-          "champion": "DA_Locke19",
+          "champion": "DA_Amumu19",
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_SpiritVisage",
+            "TFT_Emblem_CHANGEME"
+          ],
+          "carry": false,
+          "row": 1,
+          "col": 5
+        }
+      ],
+      "augments": [],
+      "note": "Placement indicatif : tanks devant, carry dans un coin.",
+      "traits": [
+        "Prodige"
+      ]
+    },
+    {
+      "id": "c9",
+      "name": "Viego reroll",
+      "tier": "B",
+      "style": "Reroll niveau 7",
+      "levels": [
+        "Niv. 4 au 2-3, niv. 5 au 3-1, niv. 6 au 3-2",
+        "Niv. 7 au 3-5",
+        "3 étoiles : Viego, Amumu, Briar"
+      ],
+      "units": [
+        {
+          "champion": "DA_Viego19",
+          "items": [
+            "DA_InfinityEdge",
+            "DA_HandOfJustice",
+            "DA_EdgeOfNight"
+          ],
+          "carry": true,
+          "row": 1,
+          "col": 4
+        },
+        {
+          "champion": "DA_Kayn19",
           "items": [],
           "carry": false,
           "row": 1,
+          "col": 3
+        },
+        {
+          "champion": "DA_Amumu19",
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_Crownguard",
+            "DA_SpiritVisage"
+          ],
+          "carry": false,
+          "row": 1,
+          "col": 5
+        },
+        {
+          "champion": "DA_Briar19",
+          "items": [
+            "DA_TitansResolve",
+            "DA_SteraksGage",
+            "DA_Bloodthirster"
+          ],
+          "carry": false,
+          "row": 1,
+          "col": 2
+        },
+        {
+          "champion": "DA_Yasuo19",
+          "items": [
+            "DA_HandOfJustice",
+            "DA_InfinityEdge",
+            "DA_EdgeOfNight"
+          ],
+          "carry": false,
+          "row": 1,
           "col": 6
+        },
+        {
+          "champion": "DA_Camille19",
+          "items": [],
+          "carry": false,
+          "row": 2,
+          "col": 1
+        },
+        {
+          "champion": "DA_Yone19",
+          "items": [
+            "DA_ThiefsGloves"
+          ],
+          "carry": false,
+          "row": 2,
+          "col": 7
+        },
+        {
+          "champion": "DA_Garen19",
+          "items": [],
+          "carry": false,
+          "row": 2,
+          "col": 4
+        }
+      ],
+      "augments": [],
+      "note": "Placement indicatif : tanks devant, carry dans un coin.",
+      "traits": [
+        "Bourreau"
+      ]
+    },
+    {
+      "id": "c10",
+      "name": "Xayah Gu Feng",
+      "tier": "B",
+      "style": "Niveau 8 rapide",
+      "levels": [
+        "Niv. 4 au 2-1, niv. 5 au 2-5, niv. 6 au 3-2",
+        "Niv. 7 au 3-5, niv. 8 au 4-2"
+      ],
+      "units": [
+        {
+          "champion": "DA_Xayah19",
+          "items": [
+            "DA_InfinityEdge",
+            "DA_SpearOfShojin",
+            "DA_LastWhisper"
+          ],
+          "carry": true,
+          "row": 4,
+          "col": 1
+        },
+        {
+          "champion": "DA_KSante19",
+          "items": [],
+          "carry": false,
+          "row": 1,
+          "col": 4
+        },
+        {
+          "champion": "DA_Alune19",
+          "items": [],
+          "carry": false,
+          "row": 4,
+          "col": 2
+        },
+        {
+          "champion": "DA_Leona19",
+          "items": [],
+          "carry": false,
+          "row": 1,
+          "col": 3
+        },
+        {
+          "champion": "DA_Wukong19",
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_SpiritVisage",
+            "DA_WarmogsArmor"
+          ],
+          "carry": false,
+          "row": 1,
+          "col": 5
+        },
+        {
+          "champion": "DA_DrMundo19",
+          "items": [],
+          "carry": false,
+          "row": 1,
+          "col": 2
+        },
+        {
+          "champion": "DA_Janna19",
+          "items": [
+            "DA_Morellonomicon",
+            "DA_SpearOfShojin",
+            "DA_Heavenscale19_HeavenlyPrayer"
+          ],
+          "carry": false,
+          "row": 4,
+          "col": 7
+        },
+        {
+          "champion": "DA_LeeSin19",
+          "items": [
+            "DA_Heavenscale19_HeavenlyPrayer",
+            "DA_Bloodthirster",
+            "DA_SteraksGage"
+          ],
+          "carry": false,
+          "row": 1,
+          "col": 6
+        },
+        {
+          "champion": "DA_MissFortune19",
+          "items": [],
+          "carry": false,
+          "row": 4,
+          "col": 3
+        }
+      ],
+      "augments": [],
+      "note": "Placement indicatif : tanks devant, carry dans un coin.",
+      "traits": [
+        "Gu Feng"
+      ]
+    },
+    {
+      "id": "c11",
+      "name": "Mordekaiser Pentakill",
+      "tier": "B",
+      "style": "Niveau 8 rapide",
+      "levels": [
+        "Niv. 4 au 2-1, niv. 5 au 2-5, niv. 6 au 3-2",
+        "Niv. 7 au 3-5, niv. 8 au 4-2",
+        "Vise le niv. 9 pour compléter la compo"
+      ],
+      "units": [
+        {
+          "champion": "DA_Mordekaiser19",
+          "items": [
+            "DA_GuinsoosRageblade",
+            "DA_EdgeOfNight",
+            "DA_Bloodthirster"
+          ],
+          "carry": true,
+          "row": 1,
+          "col": 4
+        },
+        {
+          "champion": "DA_Yorick19",
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_SpiritVisage",
+            "DA_WarmogsArmor"
+          ],
+          "carry": false,
+          "row": 1,
+          "col": 3
+        },
+        {
+          "champion": "DA_Viego19",
+          "items": [],
+          "carry": false,
+          "row": 1,
+          "col": 5
+        },
+        {
+          "champion": "DA_Olaf19",
+          "items": [],
+          "carry": false,
+          "row": 1,
+          "col": 2
+        },
+        {
+          "champion": "DA_Garen19",
+          "items": [
+            "DA_SteraksGage",
+            "DA_GargoyleStoneplate",
+            "DA_SpiritVisage"
+          ],
+          "carry": false,
+          "row": 1,
+          "col": 6
+        },
+        {
+          "champion": "DA_Karthus19",
+          "items": [],
+          "carry": false,
+          "row": 4,
+          "col": 1
+        },
+        {
+          "champion": "DA_Mel19",
+          "items": [
+            "DA_VoidStaff",
+            "DA_Morellonomicon",
+            "DA_JeweledGauntlet"
+          ],
+          "carry": false,
+          "row": 4,
+          "col": 2
+        },
+        {
+          "champion": "DA_Nidalee19",
+          "items": [
+            "DA_JeweledGauntlet",
+            "DA_Pentakill19_Emblem",
+            "DA_HandOfJustice"
+          ],
+          "carry": false,
+          "row": 2,
+          "col": 1
+        },
+        {
+          "champion": "DA_Rell19",
+          "items": [],
+          "carry": false,
+          "row": 2,
+          "col": 7
         }
       ],
       "augments": [],
@@ -261,14 +1020,13 @@
       ]
     },
     {
-      "id": "c4",
+      "id": "c12",
       "name": "Jinx Jazz",
-      "tier": "S",
+      "tier": "B",
       "style": "Niveau 8 rapide",
       "levels": [
         "Niv. 4 au 2-1, niv. 5 au 2-5, niv. 6 au 3-2",
-        "Niv. 7 au 3-5",
-        "Niv. 8 au 4-2, puis niv. 9"
+        "Niv. 7 au 3-5, niv. 8 au 4-2"
       ],
       "units": [
         {
@@ -321,6 +1079,7 @@
           "champion": "DA_Shyvana19",
           "items": [
             "DA_GargoyleStoneplate",
+            "DA_SpiritVisage",
             "DA_Crownguard"
           ],
           "carry": false,
@@ -340,7 +1099,11 @@
         },
         {
           "champion": "DA_Smeech19",
-          "items": [],
+          "items": [
+            "DA_Bloodthirster",
+            "DA_SteraksGage",
+            "DA_Deathblade"
+          ],
           "carry": false,
           "row": 4,
           "col": 6
@@ -352,709 +1115,25 @@
         "Ionic Spark",
         "Jazz"
       ]
-    },
-    {
-      "id": "c5",
-      "name": "Draven reroll",
-      "tier": "A",
-      "style": "Reroll niveau 7",
-      "levels": [
-        "Niv. 4 au 2-1, niv. 5 au 2-5, niv. 6 au 3-2",
-        "Niv. 7 au 3-7"
-      ],
-      "units": [
-        {
-          "champion": "DA_Draven19",
-          "items": [
-            "DA_InfinityEdge",
-            "DA_SpearOfShojin",
-            "DA_Deathblade"
-          ],
-          "carry": true,
-          "row": 4,
-          "col": 1
-        },
-        {
-          "champion": "DA_Olaf19",
-          "items": [],
-          "carry": false,
-          "row": 1,
-          "col": 4
-        },
-        {
-          "champion": "DA_Illaoi19",
-          "items": [],
-          "carry": false,
-          "row": 1,
-          "col": 3
-        },
-        {
-          "champion": "DA_Braum19",
-          "items": [
-            "DA_GargoyleStoneplate",
-            "DA_Crownguard"
-          ],
-          "carry": false,
-          "row": 1,
-          "col": 5
-        },
-        {
-          "champion": "DA_Kaisa19",
-          "items": [
-            "DA_GuinsoosRageblade",
-            "DA_LastWhisper"
-          ],
-          "carry": false,
-          "row": 4,
-          "col": 2
-        },
-        {
-          "champion": "DA_Swain19",
-          "items": [],
-          "carry": false,
-          "row": 1,
-          "col": 2
-        },
-        {
-          "champion": "DA_Vayne19",
-          "items": [],
-          "carry": false,
-          "row": 4,
-          "col": 7
-        }
-      ],
-      "augments": [],
-      "note": "Placement indicatif : tanks devant, carry dans un coin.",
-      "traits": [
-        "Illbeats"
-      ]
-    },
-    {
-      "id": "c6",
-      "name": "Jax reroll",
-      "tier": "A",
-      "style": "Reroll niveau 6",
-      "levels": [
-        "Niv. 4 au 2-3, niv. 5 au 3-1, niv. 6 au 3-2",
-        "Niv. 7 au 5-1"
-      ],
-      "units": [
-        {
-          "champion": "DA_Jax19",
-          "items": [
-            "DA_TitansResolve",
-            "DA_SpearOfShojin",
-            "DA_Bloodthirster"
-          ],
-          "carry": true,
-          "row": 1,
-          "col": 4
-        },
-        {
-          "champion": "DA_Kennen19",
-          "items": [],
-          "carry": false,
-          "row": 1,
-          "col": 3
-        },
-        {
-          "champion": "DA_Lillia19",
-          "items": [],
-          "carry": false,
-          "row": 1,
-          "col": 5
-        },
-        {
-          "champion": "DA_Nasus19",
-          "items": [
-            "DA_Crownguard",
-            "DA_WarmogsArmor"
-          ],
-          "carry": false,
-          "row": 1,
-          "col": 2
-        },
-        {
-          "champion": "DA_KSante19",
-          "items": [],
-          "carry": false,
-          "row": 1,
-          "col": 6
-        },
-        {
-          "champion": "DA_Leona19",
-          "items": [],
-          "carry": false,
-          "row": 2,
-          "col": 1
-        },
-        {
-          "champion": "DA_Seraphine19_Indie",
-          "items": [
-            "DA_Morellonomicon",
-            "DA_SpearOfShojin"
-          ],
-          "carry": false,
-          "row": 4,
-          "col": 1
-        },
-        {
-          "champion": "DA_Vi19",
-          "items": [],
-          "carry": false,
-          "row": 2,
-          "col": 7
-        }
-      ],
-      "augments": [],
-      "note": "Placement indicatif : tanks devant, carry dans un coin.",
-      "traits": [
-        "Garde du corps"
-      ]
-    },
-    {
-      "id": "c7",
-      "name": "Xayah Gu Feng",
-      "tier": "A",
-      "style": "Niveau 8 rapide",
-      "levels": [
-        "Niv. 4 au 2-1, niv. 5 au 2-5, niv. 6 au 3-2",
-        "Niv. 7 au 3-5",
-        "Niv. 8 au 4-2, puis niv. 9"
-      ],
-      "units": [
-        {
-          "champion": "DA_Xayah19",
-          "items": [
-            "DA_InfinityEdge",
-            "DA_SpearOfShojin",
-            "DA_LastWhisper"
-          ],
-          "carry": true,
-          "row": 4,
-          "col": 1
-        },
-        {
-          "champion": "DA_KSante19",
-          "items": [],
-          "carry": false,
-          "row": 1,
-          "col": 4
-        },
-        {
-          "champion": "DA_Alune19",
-          "items": [],
-          "carry": false,
-          "row": 4,
-          "col": 2
-        },
-        {
-          "champion": "DA_Leona19",
-          "items": [],
-          "carry": false,
-          "row": 1,
-          "col": 3
-        },
-        {
-          "champion": "DA_Wukong19",
-          "items": [
-            "DA_GargoyleStoneplate",
-            "DA_WarmogsArmor"
-          ],
-          "carry": false,
-          "row": 1,
-          "col": 5
-        },
-        {
-          "champion": "DA_DrMundo19",
-          "items": [],
-          "carry": false,
-          "row": 1,
-          "col": 2
-        },
-        {
-          "champion": "DA_Janna19",
-          "items": [
-            "DA_Morellonomicon",
-            "DA_SpearOfShojin",
-            "DA_Heavenscale19_HeavenlyPrayer"
-          ],
-          "carry": false,
-          "row": 4,
-          "col": 7
-        },
-        {
-          "champion": "DA_LeeSin19",
-          "items": [],
-          "carry": false,
-          "row": 1,
-          "col": 6
-        },
-        {
-          "champion": "DA_MissFortune19",
-          "items": [],
-          "carry": false,
-          "row": 4,
-          "col": 3
-        }
-      ],
-      "augments": [],
-      "note": "Placement indicatif : tanks devant, carry dans un coin.",
-      "traits": [
-        "Gu Feng"
-      ]
-    },
-    {
-      "id": "c8",
-      "name": "Vayne Juggernaut",
-      "tier": "A",
-      "style": "Niveau 8 rapide",
-      "levels": [
-        "Niv. 4 au 2-1, niv. 5 au 2-5, niv. 6 au 3-2",
-        "Niv. 7 au 3-5",
-        "Niv. 8 au 4-2"
-      ],
-      "units": [
-        {
-          "champion": "DA_Vayne19",
-          "items": [
-            "DA_GuinsoosRageblade",
-            "DA_LastWhisper"
-          ],
-          "carry": true,
-          "row": 4,
-          "col": 1
-        },
-        {
-          "champion": "DA_Olaf19",
-          "items": [],
-          "carry": false,
-          "row": 1,
-          "col": 4
-        },
-        {
-          "champion": "DA_Taric19",
-          "items": [],
-          "carry": false,
-          "row": 1,
-          "col": 3
-        },
-        {
-          "champion": "DA_Graves19",
-          "items": [
-            "DA_SteraksGage"
-          ],
-          "carry": false,
-          "row": 4,
-          "col": 2
-        },
-        {
-          "champion": "DA_Yorick19",
-          "items": [],
-          "carry": false,
-          "row": 1,
-          "col": 5
-        },
-        {
-          "champion": "DA_Zac19",
-          "items": [
-            "DA_GargoyleStoneplate",
-            "DA_Crownguard"
-          ],
-          "carry": false,
-          "row": 1,
-          "col": 2
-        },
-        {
-          "champion": "DA_Pyke19",
-          "items": [],
-          "carry": false,
-          "row": 1,
-          "col": 6
-        },
-        {
-          "champion": "DA_Gnar19",
-          "items": [],
-          "carry": false,
-          "row": 4,
-          "col": 7
-        },
-        {
-          "champion": "DA_TwistedFate19",
-          "items": [],
-          "carry": false,
-          "row": 4,
-          "col": 3
-        }
-      ],
-      "augments": [],
-      "note": "Placement indicatif : tanks devant, carry dans un coin.",
-      "traits": [
-        "Colosse",
-        "Fête à la piscine"
-      ]
-    },
-    {
-      "id": "c9",
-      "name": "Lillia Bodyguard",
-      "tier": "B",
-      "style": "Reroll niveau 5",
-      "levels": [
-        "Stage 2-3 : garde ta vie avec un cadre bon marché 2 étoiles",
-        "Slow roll au niv. 5 pour les 3 étoiles"
-      ],
-      "units": [
-        {
-          "champion": "DA_Jax19",
-          "items": [
-            "DA_TitansResolve",
-            "DA_Bloodthirster",
-            "DA_SpearOfShojin"
-          ],
-          "carry": true,
-          "row": 1,
-          "col": 4
-        },
-        {
-          "champion": "DA_Nasus19",
-          "items": [
-            "DA_WarmogsArmor",
-            "DA_Crownguard"
-          ],
-          "carry": false,
-          "row": 1,
-          "col": 3
-        },
-        {
-          "champion": "DA_Lillia19",
-          "items": [
-            "DA_TitansResolve",
-            "DA_ArchangelsStaff"
-          ],
-          "carry": false,
-          "row": 1,
-          "col": 5
-        },
-        {
-          "champion": "DA_Kennen19",
-          "items": [],
-          "carry": false,
-          "row": 1,
-          "col": 2
-        },
-        {
-          "champion": "DA_KSante19",
-          "items": [],
-          "carry": false,
-          "row": 1,
-          "col": 6
-        },
-        {
-          "champion": "DA_Seraphine19_Indie",
-          "items": [],
-          "carry": false,
-          "row": 4,
-          "col": 1
-        },
-        {
-          "champion": "DA_Leona19",
-          "items": [],
-          "carry": false,
-          "row": 2,
-          "col": 1
-        },
-        {
-          "champion": "DA_Vi19",
-          "items": [],
-          "carry": false,
-          "row": 2,
-          "col": 7
-        },
-        {
-          "champion": "DA_Ziggs19",
-          "items": [],
-          "carry": false,
-          "row": 4,
-          "col": 2
-        }
-      ],
-      "augments": [],
-      "note": "Placement indicatif : tanks devant, carry dans un coin.",
-      "traits": [
-        "Garde du corps",
-        "EDM"
-      ]
-    },
-    {
-      "id": "c10",
-      "name": "Zeri Ionic Spark",
-      "tier": "B",
-      "style": "Niveau 8 rapide",
-      "levels": [
-        "Niv. 4 au 2-1, niv. 5 au 2-5, niv. 6 au 3-2",
-        "Niv. 7 au 3-5",
-        "Niv. 8 au 4-2, puis niv. 9"
-      ],
-      "units": [
-        {
-          "champion": "DA_Zeri19",
-          "items": [
-            "DA_InfinityEdge",
-            "DA_SpearOfShojin",
-            "DA_GuinsoosRageblade"
-          ],
-          "carry": true,
-          "row": 4,
-          "col": 1
-        },
-        {
-          "champion": "DA_Annie19",
-          "items": [],
-          "carry": false,
-          "row": 1,
-          "col": 4
-        },
-        {
-          "champion": "DA_Shyvana19",
-          "items": [
-            "DA_GargoyleStoneplate",
-            "DA_WarmogsArmor"
-          ],
-          "carry": false,
-          "row": 1,
-          "col": 3
-        },
-        {
-          "champion": "DA_KSante19",
-          "items": [],
-          "carry": false,
-          "row": 1,
-          "col": 5
-        },
-        {
-          "champion": "DA_Jax19",
-          "items": [],
-          "carry": false,
-          "row": 1,
-          "col": 2
-        },
-        {
-          "champion": "DA_Gwen19",
-          "items": [
-            "DA_JeweledGauntlet"
-          ],
-          "carry": false,
-          "row": 1,
-          "col": 6
-        },
-        {
-          "champion": "DA_Vi19",
-          "items": [],
-          "carry": false,
-          "row": 2,
-          "col": 1
-        },
-        {
-          "champion": "DA_Nunu19",
-          "items": [],
-          "carry": false,
-          "row": 2,
-          "col": 7
-        },
-        {
-          "champion": "DA_Mel19",
-          "items": [],
-          "carry": false,
-          "row": 4,
-          "col": 2
-        }
-      ],
-      "augments": [],
-      "note": "Placement indicatif : tanks devant, carry dans un coin.",
-      "traits": [
-        "Ionic Spark"
-      ]
-    },
-    {
-      "id": "c11",
-      "name": "Jinx Aurora Ionic Spark",
-      "tier": "B",
-      "style": "Niveau 8 rapide",
-      "levels": [
-        "Niv. 4 au 2-1, niv. 5 au 2-5, niv. 6 au 3-2",
-        "Niv. 7 au 3-5",
-        "Niv. 8 au 4-2, puis niv. 9"
-      ],
-      "units": [
-        {
-          "champion": "DA_Jinx19",
-          "items": [
-            "DA_GuinsoosRageblade",
-            "DA_InfinityEdge",
-            "DA_LastWhisper"
-          ],
-          "carry": true,
-          "row": 4,
-          "col": 1
-        },
-        {
-          "champion": "DA_Elise19",
-          "items": [],
-          "carry": false,
-          "row": 4,
-          "col": 2
-        },
-        {
-          "champion": "DA_Annie19",
-          "items": [],
-          "carry": false,
-          "row": 1,
-          "col": 4
-        },
-        {
-          "champion": "DA_Aurora19",
-          "items": [
-            "DA_Morellonomicon",
-            "DA_SpearOfShojin"
-          ],
-          "carry": false,
-          "row": 4,
-          "col": 7
-        },
-        {
-          "champion": "DA_Shyvana19",
-          "items": [
-            "DA_GargoyleStoneplate",
-            "DA_Crownguard"
-          ],
-          "carry": false,
-          "row": 1,
-          "col": 3
-        },
-        {
-          "champion": "DA_Gwen19",
-          "items": [],
-          "carry": false,
-          "row": 1,
-          "col": 5
-        },
-        {
-          "champion": "DA_Leona19",
-          "items": [],
-          "carry": false,
-          "row": 1,
-          "col": 2
-        },
-        {
-          "champion": "DA_MissFortune19",
-          "items": [],
-          "carry": false,
-          "row": 4,
-          "col": 3
-        }
-      ],
-      "augments": [],
-      "note": "Placement indicatif : tanks devant, carry dans un coin.",
-      "traits": [
-        "Ionic Spark"
-      ]
-    },
-    {
-      "id": "c12",
-      "name": "Elise Ionic Spark",
-      "tier": "B",
-      "style": "Reroll niveau 5",
-      "levels": [
-        "Stage 2-3 : garde ta vie avec un cadre bon marché 2 étoiles",
-        "Slow roll au niv. 5 pour les 3 étoiles"
-      ],
-      "units": [
-        {
-          "champion": "DA_Annie19",
-          "items": [],
-          "carry": false,
-          "row": 1,
-          "col": 4
-        },
-        {
-          "champion": "DA_Elise19",
-          "items": [
-            "DA_JeweledGauntlet"
-          ],
-          "carry": true,
-          "row": 4,
-          "col": 1
-        },
-        {
-          "champion": "DA_Gwen19",
-          "items": [],
-          "carry": false,
-          "row": 1,
-          "col": 3
-        },
-        {
-          "champion": "DA_Jinx19",
-          "items": [
-            "DA_GuinsoosRageblade",
-            "DA_Deathblade",
-            "DA_InfinityEdge"
-          ],
-          "carry": false,
-          "row": 4,
-          "col": 2
-        },
-        {
-          "champion": "DA_Shyvana19",
-          "items": [
-            "DA_GargoyleStoneplate",
-            "DA_WarmogsArmor"
-          ],
-          "carry": false,
-          "row": 1,
-          "col": 5
-        },
-        {
-          "champion": "DA_Aurora19",
-          "items": [],
-          "carry": false,
-          "row": 4,
-          "col": 7
-        },
-        {
-          "champion": "DA_Swain19",
-          "items": [],
-          "carry": false,
-          "row": 1,
-          "col": 2
-        },
-        {
-          "champion": "DA_Nunu19",
-          "items": [],
-          "carry": false,
-          "row": 1,
-          "col": 6
-        }
-      ],
-      "augments": [],
-      "note": "Placement indicatif : tanks devant, carry dans un coin.",
-      "traits": [
-        "Ionic Spark"
-      ]
     }
   ],
   "teamPlannerCodes": {
     "DA_Alune19": 1006,
+    "DA_Amumu19": 1007,
     "DA_Annie19": 1008,
     "DA_Ashe19": 1010,
     "DA_Aurora19": 1011,
     "DA_Bard19": 1012,
     "DA_Braum19": 1014,
+    "DA_Briar19": 1015,
+    "DA_Camille19": 1016,
     "DA_DrMundo19": 1019,
     "DA_Draven19": 1018,
     "DA_Ekko19": 1020,
     "DA_Elise19": 1021,
     "DA_Evelynn19": 1022,
     "DA_Galio19": 1024,
+    "DA_Garen19": 1025,
     "DA_Gnar19": 1026,
     "DA_Gragas19": 1027,
     "DA_Graves19": 1097,
@@ -1065,7 +1144,9 @@
     "DA_Jinx19": 1033,
     "DA_KSante19": 1041,
     "DA_Kaisa19": 1034,
+    "DA_Karthus19": 1035,
     "DA_Kayle19": 1037,
+    "DA_Kayn19": 1038,
     "DA_Kennen19": 1039,
     "DA_LeeSin19": 1103,
     "DA_Leona19": 1042,
@@ -1073,28 +1154,36 @@
     "DA_Locke19": 1044,
     "DA_Lucian19": 1045,
     "DA_Lulu19": 1046,
+    "DA_Lux19": 1047,
+    "DA_Malzahar19": 1048,
     "DA_Mel19": 1049,
     "DA_MissFortune19": 1050,
+    "DA_Mordekaiser19": 1099,
     "DA_Nasus19": 1098,
-    "DA_Nunu19": 1054,
+    "DA_Neeko19": 1052,
+    "DA_Nidalee19": 1053,
     "DA_Olaf19": 1095,
     "DA_Pyke19": 1056,
     "DA_Qiyana19": 1057,
+    "DA_Rell19": 1058,
     "DA_Seraphine19_Indie": 1063,
     "DA_Shyvana19": 1065,
     "DA_Smeech19": 1066,
     "DA_Swain19": 1069,
     "DA_Syndra19": 1070,
     "DA_Taric19": 1072,
+    "DA_Tibbers19": 1075,
     "DA_TwistedFate19": 1077,
     "DA_Vayne19": 1079,
     "DA_Vi19": 1080,
+    "DA_Viego19": 1081,
     "DA_Wukong19": 1083,
     "DA_Xayah19": 1084,
+    "DA_Yasuo19": 1085,
+    "DA_Yone19": 1086,
     "DA_Yorick19": 1087,
     "DA_Yuumi19": 1089,
     "DA_Zac19": 1090,
-    "DA_Zeri19": 1091,
     "DA_Ziggs19": 1092
   }
 }

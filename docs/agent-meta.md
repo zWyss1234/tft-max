@@ -14,26 +14,16 @@ Jamais de taux de victoire de Légendes, rien sur les adversaires, rien de calcu
    - Patch différent (ex. 19.2 en ligne, 19.1d publié) → mets à jour, quelle que soit la date.
    - Même patch et `updated` de moins de 3 jours → arrête-toi : rien à faire.
    - Même patch mais plus ancien → mets à jour (les stats se sont étoffées).
-2. Relève la méta du patch en cours **sur MetaTFT** : c'est la référence choisie par le joueur.
-   Page : https://www.metatft.cc/en/comps (ou https://metatft.cc/en). Prends le classement
-   toutes régions (« Global ») et Gold+ si la page te laisse choisir ; sinon ce qu'elle affiche.
-   Ignore la section « Offbeat comps » (compos marginales du serveur chinois).
-   Tu reprends de MetaTFT, sans les modifier : le tier (S/A/B…), l'ordre (place moyenne),
-   les champions (Core puis Swappable) et les objets affichés sous chaque champion.
-   Seulement si MetaTFT ne répond pas (domaine bloqué, page vide) : essaie
-   tftanalytics.com/en/comps puis op.gg/tft/meta-trends/comps, et dis-le dans le message de commit.
-   Si aucun ne répond, ne publie rien et dis quels domaines autoriser dans l'environnement cloud.
-3. Écris `scripts/meta-<patch>.json` en copiant le format de la version précédente :
-   - les 9 à 12 premières compos de MetaTFT, dans son ordre, avec ses tiers (garde S, A et B ;
-     laisse C et D de côté, sauf s'il en faut pour arriver à 9) ;
-   - `name` = carry + trait ou style, en français (« Jax reroll », « Kayle Pentakill ») ;
-   - 7 à 9 champions (noms anglais exacts de Data Dragon), le premier de `items` est le carry ;
-   - les objets de MetaTFT (3 max) pour le carry, le tank principal et un 2e porteur s'il y en a
-     (noms anglais exacts ; laisse de côté emblèmes et objets que check-comps refuse) ;
-   - `style` ∈ « Fast 8 », « Slow Roll (5) », « Slow Roll (6) », « Slow Roll (7) » ;
-   - `levels` : 2 à 4 repères courts en français tirés des sources ;
-   - `updated` = date du jour, `ddragonVersion` = dernière version de
-     https://ddragon.leagueoflegends.com/api/versions.json qui contient le set (vérifie un champion du set).
+2. Lance `python3 scripts/metatft.py` : il lit MetaTFT (la référence choisie par le joueur) et écrit
+   `scripts/meta-<patch>.json` avec ses tiers, son ordre, ses champions et ses objets. N'écris pas ce
+   fichier à la main et ne retire jamais un objet : MetaTFT garde d'anciens identifiants
+   (`TFT_Item_UnstableConcoction` = Hand Of Justice…), que le script traduit.
+   - « Objet / Champion MetaTFT inconnu » : trouve le nom affiché sur metatft.cc/en, ajoute la ligne
+     dans `ITEMS` ou `CHAMPS` de `scripts/metatft.py`, relance. En cas de doute, ne publie rien.
+   - MetaTFT ne répond pas : refais le fichier à la main au même format depuis tftanalytics.com/en/comps
+     puis op.gg/tft/meta-trends/comps, et dis-le dans le message de commit. Si aucun ne répond, ne
+     publie rien et dis quels domaines autoriser dans l'environnement cloud.
+3. Relis la liste affichée : 9 à 12 compos, 3 objets sur chaque carry, noms clairs en français.
 4. `python3 scripts/build-comps.py scripts/meta-<patch>.json Data/comps.json`
 5. `python3 scripts/check-comps.py` : doit afficher OK. Sinon corrige le fichier source et recommence.
 6. Commit sur `main` (« Méta <patch> : … », avec le résumé des tiers) et push.
@@ -44,4 +34,5 @@ publie quand même les compos (la copie sera grisée), puis écris dans le messa
 relever les codes en jeu.
 
 ## Ne touche pas
-Au code Swift, aux scripts, au README. Seulement `scripts/meta-*.json` et `Data/comps.json`.
+Au code Swift, aux autres scripts, au README. Seulement `scripts/meta-*.json`, `Data/comps.json`
+et, si un nom manque, les tables `ITEMS` / `CHAMPS` de `scripts/metatft.py`.

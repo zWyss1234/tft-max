@@ -1,463 +1,559 @@
 {
-  "set": 19,
-  "patch": "19.2",
-  "updated": "2026-12-27",
-  "ddragonVersion": "16.24.1",
-  "source": "Classement MetaTFT (metatft.cc), patch 19.2, toutes régions, relevé le 2026-12-27 : tiers, ordre (place moyenne), champions et objets tels que MetaTFT les donne.",
-  "comps": [
-    {
-      "tier": "S",
-      "name": "Qiyana reroll",
-      "traits": [
-        "Renegade"
-      ],
-      "style": "Slow Roll (6)",
-      "champions": [
-        "Qiyana",
-        "Aurora",
-        "Graves",
-        "Evelynn",
-        "Ekko",
-        "Gragas",
-        "Kennen",
-        "Leona"
-      ],
-      "items": {
-        "Qiyana": [
-          "Deathblade"
-        ],
-        "Aurora": [
-          "Morellonomicon"
-        ],
-        "Graves": [
-          "Last Whisper"
-        ]
-      },
-      "levels": [
-        "Niv. 4 au 2-3, niv. 5 au 3-1, niv. 6 au 3-2",
-        "Niv. 7 au 3-5",
-        "Niv. 8 au 4-2, puis niv. 9"
-      ]
-    },
-    {
-      "tier": "S",
-      "name": "Ashe reroll",
-      "traits": [
-        "Beach Pop"
-      ],
-      "style": "Slow Roll (6)",
-      "champions": [
-        "Ashe",
-        "Taric",
-        "Syndra",
-        "Zac",
-        "Annie",
-        "Lulu",
-        "Ziggs",
-        "Yorick"
-      ],
-      "items": {
-        "Ashe": [
-          "Infinity Edge",
-          "Last Whisper",
-          "Deathblade"
-        ],
-        "Zac": [
-          "Warmog's Armor",
-          "Gargoyle Stoneplate",
-          "Crownguard"
-        ],
-        "Annie": [
-          "Gargoyle Stoneplate",
-          "Crownguard"
-        ]
-      },
-      "levels": [
-        "Niv. 4 au 2-1, niv. 5 au 2-5, niv. 6 au 3-2",
-        "Niv. 7 au 3-5",
-        "Niv. 8 au 4-2"
-      ]
-    },
-    {
-      "tier": "S",
-      "name": "Kayle Pentakill",
-      "traits": [
-        "Pentakill"
-      ],
-      "style": "Fast 8",
-      "champions": [
-        "Kayle",
-        "Olaf",
-        "Bard",
-        "Galio",
-        "Swain",
-        "Mel",
-        "Yorick",
-        "Smeech",
-        "Locke"
-      ],
-      "items": {
-        "Kayle": [
-          "Jeweled Gauntlet",
-          "Guinsoo's Rageblade"
-        ],
-        "Mel": [
-          "Spear of Shojin",
-          "Morellonomicon"
-        ],
-        "Yorick": [
-          "Gargoyle Stoneplate",
-          "Warmog's Armor"
-        ]
-      },
-      "levels": [
-        "Niv. 4 au 2-3, niv. 5 au 3-1, niv. 6 au 3-2",
-        "Niv. 7 au 3-5",
-        "Niv. 8 au 4-2, puis niv. 9"
-      ]
-    },
-    {
-      "tier": "S",
-      "name": "Jinx Jazz",
-      "traits": [
-        "Ionic Spark",
-        "Jazz"
-      ],
-      "style": "Fast 8",
-      "champions": [
-        "Jinx",
-        "Annie",
-        "Lucian",
-        "Braum",
-        "Galio",
-        "Mel",
-        "Shyvana",
-        "Yuumi",
-        "Smeech"
-      ],
-      "items": {
-        "Jinx": [
-          "Guinsoo's Rageblade",
-          "Infinity Edge",
-          "Last Whisper"
-        ],
-        "Shyvana": [
-          "Gargoyle Stoneplate",
-          "Crownguard"
-        ],
-        "Yuumi": [
-          "Jeweled Gauntlet",
-          "Spear of Shojin",
-          "Morellonomicon"
-        ]
-      },
-      "levels": [
-        "Niv. 4 au 2-1, niv. 5 au 2-5, niv. 6 au 3-2",
-        "Niv. 7 au 3-5",
-        "Niv. 8 au 4-2, puis niv. 9"
-      ]
-    },
-    {
-      "tier": "A",
-      "name": "Draven reroll",
-      "traits": [
-        "Illbeats"
-      ],
-      "style": "Slow Roll (7)",
-      "champions": [
-        "Draven",
-        "Olaf",
-        "Illaoi",
-        "Braum",
-        "Kai'Sa",
-        "Swain",
-        "Vayne"
-      ],
-      "items": {
-        "Draven": [
-          "Infinity Edge",
-          "Spear of Shojin",
-          "Deathblade"
-        ],
-        "Braum": [
-          "Gargoyle Stoneplate",
-          "Crownguard"
-        ],
-        "Kai'Sa": [
-          "Guinsoo's Rageblade",
-          "Last Whisper"
-        ]
-      },
-      "levels": [
-        "Niv. 4 au 2-1, niv. 5 au 2-5, niv. 6 au 3-2",
-        "Niv. 7 au 3-7"
-      ]
-    },
-    {
-      "tier": "A",
-      "name": "Jax reroll",
-      "traits": [
-        "Bodyguard"
-      ],
-      "style": "Slow Roll (6)",
-      "champions": [
-        "Jax",
-        "Kennen",
-        "Lillia",
-        "Nasus",
-        "K'Sante",
-        "Leona",
-        "Seraphine",
-        "Vi"
-      ],
-      "items": {
-        "Jax": [
-          "Titan's Resolve",
-          "Spear of Shojin",
-          "Bloodthirster"
-        ],
-        "Nasus": [
-          "Crownguard",
-          "Warmog's Armor"
-        ],
-        "Seraphine": [
-          "Morellonomicon",
-          "Spear of Shojin"
-        ]
-      },
-      "levels": [
-        "Niv. 4 au 2-3, niv. 5 au 3-1, niv. 6 au 3-2",
-        "Niv. 7 au 5-1"
-      ]
-    },
-    {
-      "tier": "A",
-      "name": "Xayah Gu Feng",
-      "traits": [
-        "Gu Feng"
-      ],
-      "style": "Fast 8",
-      "champions": [
-        "Xayah",
-        "K'Sante",
-        "Alune",
-        "Leona",
-        "Wukong",
-        "Dr. Mundo",
-        "Janna",
-        "Lee Sin",
-        "Miss Fortune"
-      ],
-      "items": {
-        "Xayah": [
-          "Infinity Edge",
-          "Spear of Shojin",
-          "Last Whisper"
-        ],
-        "Wukong": [
-          "Gargoyle Stoneplate",
-          "Warmog's Armor"
-        ],
-        "Janna": [
-          "Morellonomicon",
-          "Spear of Shojin",
-          "Scroll of Heavenly Prayer"
-        ]
-      },
-      "levels": [
-        "Niv. 4 au 2-1, niv. 5 au 2-5, niv. 6 au 3-2",
-        "Niv. 7 au 3-5",
-        "Niv. 8 au 4-2, puis niv. 9"
-      ]
-    },
-    {
-      "tier": "A",
-      "name": "Vayne Juggernaut",
-      "traits": [
-        "Juggernaut",
-        "Beach Pop"
-      ],
-      "style": "Fast 8",
-      "champions": [
-        "Vayne",
-        "Olaf",
-        "Taric",
-        "Graves",
-        "Yorick",
-        "Zac",
-        "Pyke",
-        "Gnar",
-        "Twisted Fate"
-      ],
-      "items": {
-        "Vayne": [
-          "Guinsoo's Rageblade",
-          "Last Whisper"
-        ],
-        "Graves": [
-          "Sterak's Gage"
-        ],
-        "Zac": [
-          "Gargoyle Stoneplate",
-          "Crownguard"
-        ]
-      },
-      "levels": [
-        "Niv. 4 au 2-1, niv. 5 au 2-5, niv. 6 au 3-2",
-        "Niv. 7 au 3-5",
-        "Niv. 8 au 4-2"
-      ]
-    },
-    {
-      "tier": "B",
-      "name": "Lillia Bodyguard",
-      "traits": [
-        "Bodyguard",
-        "EDM"
-      ],
-      "style": "Slow Roll (5)",
-      "champions": [
-        "Jax",
-        "Nasus",
-        "Lillia",
-        "Kennen",
-        "K'Sante",
-        "Seraphine",
-        "Leona",
-        "Vi",
-        "Ziggs"
-      ],
-      "items": {
-        "Jax": [
-          "Titan's Resolve",
-          "Bloodthirster",
-          "Spear of Shojin"
-        ],
-        "Nasus": [
-          "Warmog's Armor",
-          "Crownguard"
-        ],
-        "Lillia": [
-          "Titan's Resolve",
-          "Archangel's Staff"
-        ]
-      },
-      "levels": [
-        "Stage 2-3 : garde ta vie avec un cadre bon marché 2 étoiles",
-        "Slow roll au niv. 5 pour les 3 étoiles"
-      ]
-    },
-    {
-      "tier": "B",
-      "name": "Zeri Ionic Spark",
-      "traits": [
-        "Ionic Spark"
-      ],
-      "style": "Fast 8",
-      "champions": [
-        "Zeri",
-        "Annie",
-        "Shyvana",
-        "K'Sante",
-        "Jax",
-        "Gwen",
-        "Vi",
-        "Nunu & Willump",
-        "Mel"
-      ],
-      "items": {
-        "Zeri": [
-          "Infinity Edge",
-          "Spear of Shojin",
-          "Guinsoo's Rageblade"
-        ],
-        "Shyvana": [
-          "Gargoyle Stoneplate",
-          "Warmog's Armor"
-        ],
-        "Gwen": [
-          "Jeweled Gauntlet"
-        ]
-      },
-      "levels": [
-        "Niv. 4 au 2-1, niv. 5 au 2-5, niv. 6 au 3-2",
-        "Niv. 7 au 3-5",
-        "Niv. 8 au 4-2, puis niv. 9"
-      ]
-    },
-    {
-      "tier": "B",
-      "name": "Jinx Aurora Ionic Spark",
-      "traits": [
-        "Ionic Spark"
-      ],
-      "style": "Fast 8",
-      "champions": [
-        "Jinx",
-        "Elise",
-        "Annie",
-        "Aurora",
-        "Shyvana",
-        "Gwen",
-        "Leona",
-        "Miss Fortune"
-      ],
-      "items": {
-        "Jinx": [
-          "Guinsoo's Rageblade",
-          "Infinity Edge",
-          "Last Whisper"
-        ],
-        "Aurora": [
-          "Morellonomicon",
-          "Spear of Shojin"
-        ],
-        "Shyvana": [
-          "Gargoyle Stoneplate",
-          "Crownguard"
-        ]
-      },
-      "levels": [
-        "Niv. 4 au 2-1, niv. 5 au 2-5, niv. 6 au 3-2",
-        "Niv. 7 au 3-5",
-        "Niv. 8 au 4-2, puis niv. 9"
-      ]
-    },
-    {
-      "tier": "B",
-      "name": "Elise Ionic Spark",
-      "traits": [
-        "Ionic Spark"
-      ],
-      "style": "Slow Roll (5)",
-      "champions": [
-        "Annie",
-        "Elise",
-        "Gwen",
-        "Jinx",
-        "Shyvana",
-        "Aurora",
-        "Swain",
-        "Nunu & Willump"
-      ],
-      "items": {
-        "Elise": [
-          "Jeweled Gauntlet"
-        ],
-        "Jinx": [
-          "Guinsoo's Rageblade",
-          "Deathblade",
-          "Infinity Edge"
-        ],
-        "Shyvana": [
-          "Gargoyle Stoneplate",
-          "Warmog's Armor"
-        ]
-      },
-      "levels": [
-        "Stage 2-3 : garde ta vie avec un cadre bon marché 2 étoiles",
-        "Slow roll au niv. 5 pour les 3 étoiles"
-      ]
-    }
-  ]
+ "set": 19,
+ "patch": "19.2",
+ "updated": "2026-12-30",
+ "ddragonVersion": "16.24.1",
+ "source": "Classement MetaTFT (metatft.cc), patch 19.2, toutes régions, relevé le 2026-12-30 : tiers, ordre (place moyenne), champions et objets tels que MetaTFT les donne ; compos jouées à moins de 1 % écartées.",
+ "comps": [
+  {
+   "tier": "S",
+   "name": "Qiyana reroll",
+   "traits": [
+    "Renegade"
+   ],
+   "style": "Slow Roll (6)",
+   "champions": [
+    "Qiyana",
+    "Aurora",
+    "Graves",
+    "Evelynn",
+    "Ekko",
+    "Gragas",
+    "Kennen",
+    "K'Sante"
+   ],
+   "items": {
+    "Qiyana": [
+     "Hand Of Justice",
+     "Hand Of Justice",
+     "Edge of Night"
+    ],
+    "Aurora": [
+     "Morellonomicon",
+     "Red Buff",
+     "Void Staff"
+    ],
+    "Graves": [
+     "Last Whisper",
+     "Hand Of Justice",
+     "Edge of Night"
+    ],
+    "Evelynn": [
+     "Nashor's Tooth",
+     "Rabadon's Deathcap",
+     "Jeweled Gauntlet"
+    ],
+    "Gragas": [
+     "Gargoyle Stoneplate",
+     "Evenshroud",
+     "Spirit Visage"
+    ]
+   },
+   "levels": [
+    "Niv. 4 au 2-3, niv. 5 au 3-1, niv. 6 au 3-2",
+    "Niv. 7 au 3-5, niv. 8 au 4-2",
+    "3 étoiles : Qiyana, Evelynn, Gragas"
+   ]
+  },
+  {
+   "tier": "S",
+   "name": "Draven reroll",
+   "traits": [
+    "Illbeats"
+   ],
+   "style": "Slow Roll (7)",
+   "champions": [
+    "Draven",
+    "Olaf",
+    "Illaoi",
+    "Braum",
+    "Kai'Sa",
+    "Swain",
+    "Vayne"
+   ],
+   "items": {
+    "Draven": [
+     "Infinity Edge",
+     "Spear of Shojin",
+     "Striker's Flail"
+    ],
+    "Braum": [
+     "Gargoyle Stoneplate",
+     "Spirit Visage",
+     "Crownguard"
+    ],
+    "Kai'Sa": [
+     "Guinsoo's Rageblade",
+     "Kraken's Fury",
+     "Last Whisper"
+    ],
+    "Swain": [
+     "Gargoyle Stoneplate",
+     "Spirit Visage",
+     "Evenshroud"
+    ]
+   },
+   "levels": [
+    "Niv. 4 au 2-1, niv. 5 au 2-5, niv. 6 au 3-2",
+    "Niv. 7 au 3-7",
+    "3 étoiles : Draven, Braum, Kai'Sa"
+   ]
+  },
+  {
+   "tier": "A",
+   "name": "Kayle Pentakill",
+   "traits": [
+    "Pentakill"
+   ],
+   "style": "Fast 8",
+   "champions": [
+    "Kayle",
+    "Olaf",
+    "Bard",
+    "Galio",
+    "Swain",
+    "Mel",
+    "Yorick",
+    "Smeech",
+    "Locke"
+   ],
+   "items": {
+    "Kayle": [
+     "Jeweled Gauntlet",
+     "Guinsoo's Rageblade",
+     "Striker's Flail"
+    ],
+    "Bard": [
+     "Void Staff",
+     "Morellonomicon",
+     "Spear of Shojin"
+    ],
+    "Mel": [
+     "Void Staff",
+     "Spear of Shojin",
+     "Morellonomicon"
+    ],
+    "Yorick": [
+     "Gargoyle Stoneplate",
+     "Spirit Visage",
+     "Warmog's Armor"
+    ],
+    "Locke": [
+     "Thief's Gloves"
+    ]
+   },
+   "levels": [
+    "Niv. 4 au 2-3, niv. 5 au 3-1, niv. 6 au 3-2",
+    "Niv. 7 au 3-5, niv. 8 au 4-2"
+   ]
+  },
+  {
+   "tier": "A",
+   "name": "Jax reroll",
+   "traits": [
+    "Bodyguard"
+   ],
+   "style": "Slow Roll (6)",
+   "champions": [
+    "Jax",
+    "Kennen",
+    "Lillia",
+    "Nasus",
+    "K'Sante",
+    "Leona",
+    "Seraphine",
+    "Vi"
+   ],
+   "items": {
+    "Jax": [
+     "Titan's Resolve",
+     "Spear of Shojin",
+     "Bloodthirster"
+    ],
+    "Nasus": [
+     "Spirit Visage",
+     "Crownguard",
+     "Warmog's Armor"
+    ],
+    "Seraphine": [
+     "Morellonomicon",
+     "Void Staff",
+     "Spear of Shojin"
+    ],
+    "Vi": [
+     "Sterak's Gage",
+     "Bloodthirster",
+     "Hextech Gunblade"
+    ]
+   },
+   "levels": [
+    "Niv. 4 au 2-3, niv. 5 au 3-1, niv. 6 au 3-2",
+    "Niv. 7 au 5-1",
+    "3 étoiles : Jax, Kennen, Lillia, Nasus, Séraphine"
+   ]
+  },
+  {
+   "tier": "A",
+   "name": "Ashe reroll",
+   "traits": [
+    "Beach Pop"
+   ],
+   "style": "Slow Roll (6)",
+   "champions": [
+    "Ashe",
+    "Taric",
+    "Syndra",
+    "Zac",
+    "Annie",
+    "Lulu",
+    "Ziggs",
+    "Yorick"
+   ],
+   "items": {
+    "Ashe": [
+     "Infinity Edge",
+     "Last Whisper",
+     "Deathblade"
+    ],
+    "Annie": [
+     "Gargoyle Stoneplate",
+     "Crownguard",
+     "Titan's Resolve"
+    ],
+    "Lulu": [
+     "Spear of Shojin",
+     "Archangel's Staff",
+     "Blue Buff"
+    ]
+   },
+   "levels": [
+    "Niv. 4 au 2-1, niv. 5 au 2-5, niv. 6 au 3-2",
+    "Niv. 7 au 3-5, niv. 8 au 4-2",
+    "3 étoiles : Ashe, Taric, Annie, Lulu, Ziggs"
+   ]
+  },
+  {
+   "tier": "A",
+   "name": "Jinx Ionic Spark",
+   "traits": [
+    "Ionic Spark"
+   ],
+   "style": "Fast 8",
+   "champions": [
+    "Jinx",
+    "Elise",
+    "Annie",
+    "Tibbers",
+    "Aurora",
+    "Shyvana",
+    "Gwen",
+    "Miss Fortune",
+    "K'Sante"
+   ],
+   "items": {
+    "Jinx": [
+     "Guinsoo's Rageblade",
+     "Infinity Edge",
+     "Last Whisper"
+    ],
+    "Shyvana": [
+     "Gargoyle Stoneplate",
+     "Spirit Visage",
+     "Crownguard"
+    ],
+    "Gwen": [
+     "Jeweled Gauntlet",
+     "Morellonomicon",
+     "Hand Of Justice"
+    ],
+    "Miss Fortune": [
+     "Last Whisper",
+     "Spear of Shojin",
+     "Red Buff"
+    ]
+   },
+   "levels": [
+    "Niv. 4 au 2-1, niv. 5 au 2-5, niv. 6 au 3-2",
+    "Niv. 7 au 3-5, niv. 8 au 4-2",
+    "Vise le niv. 9 pour compléter la compo"
+   ]
+  },
+  {
+   "tier": "B",
+   "name": "Vayne Colosse",
+   "traits": [
+    "Juggernaut"
+   ],
+   "style": "Fast 8",
+   "champions": [
+    "Vayne",
+    "Olaf",
+    "Taric",
+    "Graves",
+    "Yorick",
+    "Zac",
+    "Pyke",
+    "Gnar",
+    "Twisted Fate"
+   ],
+   "items": {
+    "Vayne": [
+     "Guinsoo's Rageblade",
+     "Kraken's Fury",
+     "Last Whisper"
+    ],
+    "Graves": [
+     "Sterak's Gage",
+     "Hand Of Justice",
+     "Striker's Flail"
+    ],
+    "Zac": [
+     "Gargoyle Stoneplate",
+     "Spirit Visage",
+     "Crownguard"
+    ],
+    "Pyke": [
+     "Thief's Gloves"
+    ]
+   },
+   "levels": [
+    "Niv. 4 au 2-1, niv. 5 au 2-5, niv. 6 au 3-2",
+    "Niv. 7 au 3-5, niv. 8 au 4-2"
+   ]
+  },
+  {
+   "tier": "B",
+   "name": "Malzahar reroll",
+   "traits": [
+    "Prodigy"
+   ],
+   "style": "Slow Roll (7)",
+   "champions": [
+    "Malzahar",
+    "Neeko",
+    "Lux",
+    "Braum",
+    "Ekko",
+    "Alune",
+    "Amumu"
+   ],
+   "items": {
+    "Malzahar": [
+     "Jeweled Gauntlet",
+     "Rabadon's Deathcap",
+     "Striker's Flail"
+    ],
+    "Ekko": [
+     "Gargoyle Stoneplate",
+     "Spirit Visage",
+     "Crownguard"
+    ],
+    "Alune": [
+     "Morellonomicon",
+     "Jeweled Gauntlet",
+     "Red Buff"
+    ],
+    "Amumu": [
+     "Gargoyle Stoneplate",
+     "Spirit Visage",
+     "Prodigy Emblem"
+    ]
+   },
+   "levels": [
+    "Niv. 4 au 2-3, niv. 5 au 3-1, niv. 6 au 3-2",
+    "Niv. 7 au 3-5",
+    "3 étoiles : Malzahar, Amumu"
+   ]
+  },
+  {
+   "tier": "B",
+   "name": "Viego reroll",
+   "traits": [
+    "Slayer"
+   ],
+   "style": "Slow Roll (7)",
+   "champions": [
+    "Viego",
+    "Kayn",
+    "Amumu",
+    "Briar",
+    "Yasuo",
+    "Camille",
+    "Yone",
+    "Garen"
+   ],
+   "items": {
+    "Viego": [
+     "Infinity Edge",
+     "Hand Of Justice",
+     "Edge of Night"
+    ],
+    "Amumu": [
+     "Gargoyle Stoneplate",
+     "Crownguard",
+     "Spirit Visage"
+    ],
+    "Briar": [
+     "Titan's Resolve",
+     "Sterak's Gage",
+     "Bloodthirster"
+    ],
+    "Yasuo": [
+     "Hand Of Justice",
+     "Infinity Edge",
+     "Edge of Night"
+    ],
+    "Yone": [
+     "Thief's Gloves"
+    ]
+   },
+   "levels": [
+    "Niv. 4 au 2-3, niv. 5 au 3-1, niv. 6 au 3-2",
+    "Niv. 7 au 3-5",
+    "3 étoiles : Viego, Amumu, Briar"
+   ]
+  },
+  {
+   "tier": "B",
+   "name": "Xayah Gu Feng",
+   "traits": [
+    "Gu Feng"
+   ],
+   "style": "Fast 8",
+   "champions": [
+    "Xayah",
+    "K'Sante",
+    "Alune",
+    "Leona",
+    "Wukong",
+    "Dr. Mundo",
+    "Janna",
+    "Lee Sin",
+    "Miss Fortune"
+   ],
+   "items": {
+    "Xayah": [
+     "Infinity Edge",
+     "Spear of Shojin",
+     "Last Whisper"
+    ],
+    "Wukong": [
+     "Gargoyle Stoneplate",
+     "Spirit Visage",
+     "Warmog's Armor"
+    ],
+    "Janna": [
+     "Morellonomicon",
+     "Spear of Shojin",
+     "Scroll of Heavenly Prayer"
+    ],
+    "Lee Sin": [
+     "Scroll of Heavenly Prayer",
+     "Bloodthirster",
+     "Sterak's Gage"
+    ]
+   },
+   "levels": [
+    "Niv. 4 au 2-1, niv. 5 au 2-5, niv. 6 au 3-2",
+    "Niv. 7 au 3-5, niv. 8 au 4-2"
+   ]
+  },
+  {
+   "tier": "B",
+   "name": "Mordekaiser Pentakill",
+   "traits": [
+    "Pentakill"
+   ],
+   "style": "Fast 8",
+   "champions": [
+    "Mordekaiser",
+    "Yorick",
+    "Viego",
+    "Olaf",
+    "Garen",
+    "Karthus",
+    "Mel",
+    "Nidalee",
+    "Rell"
+   ],
+   "items": {
+    "Mordekaiser": [
+     "Guinsoo's Rageblade",
+     "Edge of Night",
+     "Bloodthirster"
+    ],
+    "Yorick": [
+     "Gargoyle Stoneplate",
+     "Spirit Visage",
+     "Warmog's Armor"
+    ],
+    "Garen": [
+     "Sterak's Gage",
+     "Gargoyle Stoneplate",
+     "Spirit Visage"
+    ],
+    "Mel": [
+     "Void Staff",
+     "Morellonomicon",
+     "Jeweled Gauntlet"
+    ],
+    "Nidalee": [
+     "Jeweled Gauntlet",
+     "Pentakill Emblem",
+     "Hand Of Justice"
+    ]
+   },
+   "levels": [
+    "Niv. 4 au 2-1, niv. 5 au 2-5, niv. 6 au 3-2",
+    "Niv. 7 au 3-5, niv. 8 au 4-2",
+    "Vise le niv. 9 pour compléter la compo"
+   ]
+  },
+  {
+   "tier": "B",
+   "name": "Jinx Jazz",
+   "traits": [
+    "Ionic Spark",
+    "Jazz"
+   ],
+   "style": "Fast 8",
+   "champions": [
+    "Jinx",
+    "Annie",
+    "Lucian",
+    "Braum",
+    "Galio",
+    "Mel",
+    "Shyvana",
+    "Yuumi",
+    "Smeech"
+   ],
+   "items": {
+    "Jinx": [
+     "Guinsoo's Rageblade",
+     "Infinity Edge",
+     "Last Whisper"
+    ],
+    "Shyvana": [
+     "Gargoyle Stoneplate",
+     "Spirit Visage",
+     "Crownguard"
+    ],
+    "Yuumi": [
+     "Jeweled Gauntlet",
+     "Spear of Shojin",
+     "Morellonomicon"
+    ],
+    "Smeech": [
+     "Bloodthirster",
+     "Sterak's Gage",
+     "Deathblade"
+    ]
+   },
+   "levels": [
+    "Niv. 4 au 2-1, niv. 5 au 2-5, niv. 6 au 3-2",
+    "Niv. 7 au 3-5, niv. 8 au 4-2"
+   ]
+  }
+ ]
 }
