@@ -67,8 +67,18 @@ def main(path):
                 if (r, col) in seen:
                     errors.append(f"{n} : deux champions sur la case ({r},{col})")
                 seen.add((r, col))
+            else:
+                errors.append(f"{n} : {ch} n'a pas de case")
             if ch not in codes:
                 warnings.append(f"{n} : pas de code du planificateur pour {ch}")
+        for ch in c.get("early", []):
+            if ch not in champs:
+                errors.append(f"{n} : champion de début inconnu {ch}")
+        for it in c.get("carousel", []):
+            if it not in items or "Component" not in it:
+                errors.append(f"{n} : composant de carrousel inconnu {it}")
+        if not c.get("early") or not c.get("carousel"):
+            warnings.append(f"{n} : début de partie ou carrousel absent")
     return report(errors, warnings)
 
 

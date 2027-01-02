@@ -135,7 +135,9 @@ def main(src, dst):
             name = f"{c['namePrefix']} {name}"
         items = c["items"]
         carry = next(iter(items))
-        pos = place(c["champions"], items, carry)
+        pos = c.get("positions") or place(c["champions"], items, carry)
+        note = ("" if c.get("positions") else
+                "Placement indicatif : tanks devant, carry dans un coin.")
         units = []
         for champ in c["champions"]:
             r, col = pos[champ]
@@ -150,8 +152,10 @@ def main(src, dst):
         comps.append({
             "id": f"c{i+1}", "name": name, "tier": c["tier"], "style": label, "levels": levels,
             "units": units, "augments": c.get("augments", []),
-            "note": c.get("note", "Placement indicatif : tanks devant, carry dans un coin."),
+            "note": c.get("note", note),
             "traits": names,
+            "early": [champ_ids[x] for x in c.get("early", [])],
+            "carousel": [it_en[x] for x in c.get("carousel", [])],
         })
 
     out = {k: meta[k] for k in ("set", "patch", "updated", "ddragonVersion")}

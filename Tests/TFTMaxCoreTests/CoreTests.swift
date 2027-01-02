@@ -38,6 +38,16 @@ func tmpFile(_ s: String) throws -> URL {
         #expect(f.comps[1].tier == .S)
     }
 
+    @Test func earlyAndCarouselAreOptional() throws {
+        #expect(try CompsLoader.load(from: tmpFile(sampleJSON)).comps[0].early.isEmpty)
+        let withThem = sampleJSON.replacingOccurrences(
+            of: "\"id\": \"b\",",
+            with: "\"id\": \"b\", \"early\": [\"DA_19_Zac\"], \"carousel\": [\"DA_Component_BFSword\", \"DA_Component_RecurveBow\"],")
+        let c = try CompsLoader.load(from: tmpFile(withThem)).comps[0]
+        #expect(c.early == ["DA_19_Zac"])
+        #expect(c.carousel == ["DA_Component_BFSword", "DA_Component_RecurveBow"])
+    }
+
     @Test func brokenJSONThrows() throws {
         #expect(throws: (any Error).self) { try CompsLoader.load(from: tmpFile("{ \"set\": ")) }
     }

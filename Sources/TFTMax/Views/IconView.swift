@@ -10,7 +10,7 @@ struct ChampionIcon: View {
 
     var body: some View {
         let cost = store.catalog.championCost(id)
-        let shape = RoundedRectangle(cornerRadius: round ? size / 2 : size * 0.2, style: .continuous)
+        let shape = RoundedRectangle(cornerRadius: round ? size / 2 : size * 0.2, style: round ? .circular : .continuous)
         ZStack {
             if let img = store.image(store.catalog.championIconURL(id, version: store.version)) {
                 Image(nsImage: img).resizable().scaledToFill()

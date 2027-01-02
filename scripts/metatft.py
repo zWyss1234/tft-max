@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Convertit le classement MetaTFT en fichier source scripts/meta-<patch>.json.
 
-Reprend tiers, ordre (place moyenne), champions et objets tels que la page metatft.cc/en
+Reprend tiers, ordre (place moyenne), champions, cases, objets, début de partie et carrousel tels que la page metatft.cc/en
 les affiche par défaut (toutes régions). Garde les compos S / A / B jouées dans au moins 1 %
 des parties, 12 au maximum. S'arrête avec une erreur plutôt que de perdre un objet ou un champion.
 
@@ -47,6 +47,15 @@ def levels(comp, three):
     if comp["playstyle"] == "Fast 9":
         out.append("Vise le niv. 9 pour compléter la compo")
     return out
+
+
+def cells(units):
+    """Case de chaque champion, ou rien si MetaTFT en oublie une ou en met deux au même endroit
+    (build-comps.py retombe alors sur un placement indicatif)."""
+    pos = {n: [u["row"] + 1, u["col"] + 1] for n, u in units.items()
+           if u.get("row") is not None and u.get("col") is not None}
+    ok = len(pos) == len(units) == len({tuple(p) for p in pos.values()})
+    return pos if ok and all(1 <= r <= 4 and 1 <= c <= 7 for r, c in pos.values()) else {}
 
 
 def main():
@@ -99,11 +108,15 @@ def main():
         out.append({"tier": c["tier"][0], "name": name, "traits": tr, "style": STYLES[c["playstyle"]],
                     "champions": order,
                     "items": {n: [item(i) for i in units[n]["items"]][:3] for n in order if units[n]["items"]},
-                    "levels": levels(c, three)})
+                    "levels": levels(c, three),
+                    # MetaTFT compte à partir de 0, rang 0 devant, rangs impairs décalés à droite (vérifié le 02/01/2027).
+                    "positions": cells(units),
+                    "early": [champ(i) for i in c.get("earlyUnits") or []],
+                    "carousel": [item(i) for i in c.get("carouselPriority") or []]})
     today = datetime.date.today().isoformat()
     meta = {"set": setnum, "patch": patch, "updated": today, "ddragonVersion": version,
             "source": f"Classement MetaTFT (metatft.cc), patch {patch}, toutes régions, relevé le {today} : "
-                      "tiers, ordre (place moyenne), champions et objets tels que MetaTFT les donne ; "
+                      "tiers, ordre (place moyenne), champions, cases, objets, début et carrousel tels que MetaTFT les donne ; "
                       "compos jouées à moins de 1 % écartées.",
             "comps": out}
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), f"meta-{patch}.json")

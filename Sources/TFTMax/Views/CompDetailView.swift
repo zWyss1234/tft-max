@@ -29,6 +29,20 @@ struct CompDetailView: View {
                         }
                     }
 
+                    if !comp.early.isEmpty {
+                        VStack(alignment: .leading, spacing: Theme.Space.s) {
+                            SectionTitle("En début de partie")
+                            ShopStrip(champions: comp.early)
+                        }
+                    }
+
+                    if !comp.carousel.isEmpty {
+                        VStack(alignment: .leading, spacing: Theme.Space.s) {
+                            SectionTitle("Au carrousel, par priorité")
+                            CarouselStrip(items: comp.carousel)
+                        }
+                    }
+
                     if !comp.levels.isEmpty {
                         VStack(alignment: .leading, spacing: 6) {
                             SectionTitle("Plan de jeu")
@@ -38,7 +52,7 @@ struct CompDetailView: View {
 
                     VStack(alignment: .leading, spacing: Theme.Space.s) {
                         SectionTitle("À chercher dans le shop")
-                        ShopStrip(units: comp.units)
+                        ShopStrip(champions: comp.units.map(\.champion), carry: comp.units.first { $0.carry }?.champion)
                     }
 
                     if !comp.augments.isEmpty {
@@ -89,27 +103,54 @@ struct CompDetailView: View {
     }
 }
 
-/// Les champions de la compo, du moins cher au plus cher, pour les repérer dans le shop.
+/// Des champions du moins cher au plus cher, pour les repérer dans le shop.
 struct ShopStrip: View {
     @Environment(Store.self) var store
-    let units: [TFTMaxCore.Unit]
+    let champions: [String]
+    var carry: String? = nil
 
     var body: some View {
-        let sorted = units.sorted {
-            (store.catalog.championCost($0.champion) ?? 0, store.catalog.championName($0.champion))
-                < (store.catalog.championCost($1.champion) ?? 0, store.catalog.championName($1.champion))
+        let sorted = champions.sorted {
+            (store.catalog.championCost($0) ?? 0, store.catalog.championName($0))
+                < (store.catalog.championCost($1) ?? 0, store.catalog.championName($1))
         }
         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 5), spacing: Theme.Space.s) {
-            ForEach(sorted, id: \.champion) { u in
+            ForEach(sorted, id: \.self) { id in
                 VStack(spacing: 3) {
-                    ChampionIcon(id: u.champion, size: 34, carry: u.carry)
-                    Text(store.catalog.championName(u.champion))
+                    ChampionIcon(id: id, size: 34, carry: id == carry)
+                    Text(store.catalog.championName(id))
                         .font(.system(size: 9, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.75)
-                    if let c = store.catalog.championCost(u.champion) {
+                    if let c = store.catalog.championCost(id) {
                         Text("\(c) PO").font(.system(size: 9, weight: .bold).monospacedDigit())
                             .foregroundStyle(Theme.cost(c))
                     }
                 }
+            }
+        }
+    }
+}
+
+/// Composants à viser au carrousel, numérotés du plus utile au moins utile.
+struct CarouselStrip: View {
+    @Environment(Store.self) var store
+    let items: [String]
+
+    var body: some View {
+        HStack(alignment: .top, spacing: Theme.Space.s) {
+            ForEach(Array(items.enumerated()), id: \.offset) { i, item in
+                VStack(spacing: 4) {
+                    HStack(spacing: 6) {
+                        Text("\(i + 1)")
+                            .font(.system(size: 12, weight: .bold).monospacedDigit())
+                            .foregroundStyle(i == 0 ? Theme.carry : Theme.secondaryText)
+                        ItemIcon(id: item, size: 28)
+                    }
+                    Text(store.catalog.itemName(item))
+                        .font(.system(size: 10.5, weight: .medium))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                }
+                .frame(maxWidth: .infinity)
             }
         }
     }

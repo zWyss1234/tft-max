@@ -40,6 +40,10 @@ public struct Comp: Codable, Identifiable, Hashable, Sendable {
     public var units: [Unit]
     public var augments: [String]
     public var note: String
+    /// Champions à jouer en attendant la compo finale (identifiants Data Dragon).
+    public var early: [String]
+    /// Composants à prendre au carrousel, le plus utile d'abord.
+    public var carousel: [String]
 
     public init(from d: Decoder) throws {
         let c = try d.container(keyedBy: CodingKeys.self)
@@ -51,6 +55,8 @@ public struct Comp: Codable, Identifiable, Hashable, Sendable {
         units = try c.decode([Unit].self, forKey: .units)
         augments = try c.decodeIfPresent([String].self, forKey: .augments) ?? []
         note = try c.decodeIfPresent(String.self, forKey: .note) ?? ""
+        early = try c.decodeIfPresent([String].self, forKey: .early) ?? []
+        carousel = try c.decodeIfPresent([String].self, forKey: .carousel) ?? []
     }
 
     /// Champions qui portent des objets, carry en premier.
