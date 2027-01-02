@@ -23,6 +23,8 @@ Jamais de taux de victoire de Légendes, rien sur les adversaires, rien de calcu
    - MetaTFT ne répond pas : refais le fichier à la main au même format depuis tftanalytics.com/en/comps
      puis op.gg/tft/meta-trends/comps, et dis-le dans le message de commit. Si aucun ne répond, ne
      publie rien et dis quels domaines autoriser dans l'environnement cloud.
+   Les cases de MetaTFT sont approximatives : le script replace les champions dont la case contredit le
+   rôle (« Replacés dans… »). C'est normal, n'y touche pas.
 3. Relis la liste affichée : 9 à 12 compos, 3 objets sur chaque carry, noms clairs en français.
 4. `python3 scripts/build-comps.py scripts/meta-<patch>.json Data/comps.json`
 5. `python3 scripts/check-comps.py` : doit afficher OK. Sinon corrige le fichier source et recommence.

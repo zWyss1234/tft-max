@@ -1,7 +1,7 @@
 {
  "set": 19,
  "patch": "19.2",
- "updated": "2027-01-02",
+ "updated": "2027-01-03",
  "ddragonVersion": "16.24.1",
  "source": "Classement MetaTFT (metatft.cc), patch 19.2, toutes régions, relevé le 2027-01-02 : tiers, ordre (place moyenne), champions, cases, objets, début et carrousel tels que MetaTFT les donne ; compos jouées à moins de 1 % écartées.",
  "comps": [
@@ -65,14 +65,15 @@
      7
     ],
     "K'Sante": [
-     4,
-     1
+     1,
+     3
     ],
     "Aurora": [
      4,
      2
     ]
    },
+   "note": "Placement de départ, à adapter à tes adversaires.",
    "early": [
     "Qiyana",
     "Taric"
@@ -156,6 +157,7 @@
      1
     ]
    },
+   "note": "Placement de départ, à adapter à tes adversaires.",
    "early": [
     "Braum",
     "Draven",
@@ -217,7 +219,7 @@
    ],
    "positions": {
     "Olaf": [
-     4,
+     1,
      7
     ],
     "Bard": [
@@ -225,8 +227,8 @@
      3
     ],
     "Galio": [
-     3,
-     7
+     1,
+     6
     ],
     "Swain": [
      2,
@@ -253,6 +255,7 @@
      3
     ]
    },
+   "note": "Placement de départ, à adapter à tes adversaires.",
    "early": [
     "Annie",
     "Gnar",
@@ -329,8 +332,8 @@
      4
     ],
     "Leona": [
-     3,
-     2
+     1,
+     1
     ],
     "Seraphine": [
      4,
@@ -341,6 +344,7 @@
      5
     ]
    },
+   "note": "Placement de départ, à adapter à tes adversaires.",
    "early": [
     "Jax",
     "Kennen",
@@ -401,12 +405,12 @@
      5
     ],
     "Braum": [
-     3,
+     1,
      5
     ],
     "Ekko": [
-     3,
-     4
+     1,
+     3
     ],
     "Malzahar": [
      4,
@@ -421,6 +425,7 @@
      4
     ]
    },
+   "note": "Placement de départ, à adapter à tes adversaires.",
    "early": [
     "Ekko",
     "Lux",
@@ -521,6 +526,7 @@
      1
     ]
    },
+   "note": "Placement de départ, à adapter à tes adversaires.",
    "early": [
     "Ezreal",
     "Kayn",
@@ -611,6 +617,7 @@
      1
     ]
    },
+   "note": "Placement de départ, à adapter à tes adversaires.",
    "early": [
     "Renekton",
     "Syndra",
@@ -703,6 +710,7 @@
      5
     ]
    },
+   "note": "Placement de départ, à adapter à tes adversaires.",
    "early": [
     "Olaf",
     "Renekton",
@@ -763,7 +771,7 @@
    ],
    "positions": {
     "Kayn": [
-     4,
+     2,
      2
     ],
     "Amumu": [
@@ -771,26 +779,27 @@
      5
     ],
     "Briar": [
-     4,
+     3,
      6
     ],
     "Viego": [
-     4,
+     3,
      7
     ],
     "Yasuo": [
-     4,
+     3,
      4
     ],
     "Camille": [
-     4,
+     2,
      3
     ],
     "Yone": [
-     4,
+     3,
      1
     ]
    },
+   "note": "Placement de départ, à adapter à tes adversaires.",
    "early": [
     "Camille",
     "Katarina",
@@ -850,11 +859,11 @@
    ],
    "positions": {
     "Elise": [
-     3,
+     1,
      3
     ],
     "Annie": [
-     3,
+     1,
      5
     ],
     "Tibbers": [
@@ -886,6 +895,7 @@
      4
     ]
    },
+   "note": "Placement de départ, à adapter à tes adversaires.",
    "early": [
     "Annie",
     "Briar",
@@ -949,11 +959,11 @@
      5
     ],
     "Nasus": [
-     3,
+     1,
      3
     ],
     "Galio": [
-     3,
+     1,
      2
     ],
     "K'Sante": [
@@ -981,6 +991,7 @@
      1
     ]
    },
+   "note": "Placement de départ, à adapter à tes adversaires.",
    "early": [
     "Katarina",
     "Nasus",
@@ -1043,11 +1054,11 @@
    ],
    "positions": {
     "Kennen": [
-     4,
+     1,
      2
     ],
     "Ekko": [
-     4,
+     1,
      1
     ],
     "Yasuo": [
@@ -1055,7 +1066,7 @@
      6
     ],
     "Akali True Damage": [
-     4,
+     3,
      5
     ],
     "Senna": [
@@ -1063,7 +1074,7 @@
      7
     ],
     "Yone": [
-     4,
+     2,
      3
     ],
     "Amumu": [
@@ -1075,6 +1086,7 @@
      6
     ]
    },
+   "note": "Placement de départ, à adapter à tes adversaires.",
    "early": [
     "Ekko",
     "Kennen",

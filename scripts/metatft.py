@@ -49,13 +49,44 @@ def levels(comp, three):
     return out
 
 
-def cells(units):
-    """Case de chaque champion, ou rien si MetaTFT en oublie une ou en met deux au même endroit
-    (build-comps.py retombe alors sur un placement indicatif)."""
-    pos = {n: [u["row"] + 1, u["col"] + 1] for n, u in units.items()
+def roles(setnum):
+    """Rôle et portée de chaque champion (données du jeu, via CommunityDragon)."""
+    data = get("https://raw.communitydragon.org/latest/cdragon/tft/en_us.json")
+    return {c["apiName"]: (c.get("role") or "", c["stats"].get("range") or 1)
+            for s in data["setData"] if s["number"] == setnum for c in s["champions"]}
+
+
+def cells(units, role):
+    """Case de chaque champion : celle de MetaTFT, sauf si elle contredit son rôle.
+
+    Les parties publiées par Riot ne contiennent pas les positions : celles de MetaTFT sont
+    approximatives, et un remplaçant y hérite de la case du champion remplacé (K'Santé, tank,
+    à la place de Graves au fond). Rangs acceptés : tank 1-2, mêlée 1-3, distance 3-4.
+    Un champion mal placé va sur la case libre la plus proche de sa colonne.
+    """
+    pos = {n: (u["row"] + 1, u["col"] + 1) for n, u in units.items()
            if u.get("row") is not None and u.get("col") is not None}
-    ok = len(pos) == len(units) == len({tuple(p) for p in pos.values()})
-    return pos if ok and all(1 <= r <= 4 and 1 <= c <= 7 for r, c in pos.values()) else {}
+    ok = len(pos) == len(units) == len(set(pos.values()))
+    if not ok or not all(1 <= r <= 4 and 1 <= c <= 7 for r, c in pos.values()):
+        return {}, []  # build-comps.py calcule alors un placement indicatif
+    moves = []
+    for n, u in units.items():
+        kind, reach = role.get(u["champId"].replace("SeraphineIndie19", "Seraphine19_Indie"), ("", 0))
+        if not reach:
+            sys.exit(f"Rôle inconnu pour {n} ({u['champId']})")
+        if "Tank" in kind:
+            good, prefer = (1, 2), (1, 2)
+        elif reach <= 2:
+            good, prefer = (1, 2, 3), (3, 2) if u["items"] else (2, 1)
+        else:
+            good, prefer = (3, 4), (4, 3)
+        row, col = pos[n]
+        if row not in good:
+            taken = set(pos.values())
+            pos[n] = next((r, c) for r in prefer
+                          for c in sorted(range(1, 8), key=lambda c: abs(c - col)) if (r, c) not in taken)
+            moves.append(f"{n} {row},{col} -> {pos[n][0]},{pos[n][1]}")
+    return {n: list(p) for n, p in pos.items()}, moves
 
 
 def main():
@@ -90,6 +121,7 @@ def main():
 
     ranked = [c for c in data["comps"] if c["tier"][0] in "SAB" and c["pickRate"] >= MIN_PICK and c.get("units")]
     ranked.sort(key=lambda c: ("SAB".index(c["tier"][0]), c["avgPlace"]))
+    role = roles(setnum)
     out, names = [], set()
     for c in ranked[:MAX_COMPS]:
         units = {champ(u["champId"]): u for u in c["units"]}
@@ -105,12 +137,16 @@ def main():
             name = f"{name} ({len(names) + 1})"
         names.add(name)
         three = [champ(units[n]["champId"], champ_fr) for n in order if units[n].get("stars") == 3]
+        pos, moves = cells(units, role)
+        if moves:
+            print(f"Replacés dans {name} : " + " ; ".join(moves))
         out.append({"tier": c["tier"][0], "name": name, "traits": tr, "style": STYLES[c["playstyle"]],
                     "champions": order,
                     "items": {n: [item(i) for i in units[n]["items"]][:3] for n in order if units[n]["items"]},
                     "levels": levels(c, three),
                     # MetaTFT compte à partir de 0, rang 0 devant, rangs impairs décalés à droite (vérifié le 02/01/2027).
-                    "positions": cells(units),
+                    "positions": pos,
+                    "note": "Placement de départ, à adapter à tes adversaires.",
                     "early": [champ(i) for i in c.get("earlyUnits") or []],
                     "carousel": [item(i) for i in c.get("carouselPriority") or []]})
     today = datetime.date.today().isoformat()
